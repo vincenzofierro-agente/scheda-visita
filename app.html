@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Scheda Visita">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a1f44">
+<link rel="apple-touch-icon" href="icona-vf.png">
+<link rel="icon" type="image/png" href="icona-vf.png">
+<title>Scheda Visita VF — Vincenzo Fierro</title>
+<style>
+:root{--navy:#0a1f44;--navy2:#122e5e;--red:#dc1c2e;--bg:#eef2f8;--card:#fff;--ink:#141a24;--muted:#5a6577;--line:#d7dfea;--ok:#0c7a3e;--warn:#fff4e0;--radius:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{background:var(--navy);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20;box-shadow:0 4px 16px rgba(10,31,68,.35)}
+header img{width:48px;height:48px;border-radius:12px;object-fit:cover;background:#fff}
+header h1{font-size:19px;margin:0;line-height:1.15}
+header .sub{font-size:13px;color:#b9cbe8;margin-top:2px}
+header .sub b{color:#fff}
+main{max-width:760px;margin:0 auto;padding:16px 14px 24px}
+h2{font-size:20px;color:var(--navy);margin:4px 0 12px}
+h3{font-size:16px;color:var(--navy);margin:18px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(10,31,68,.06)}
+.card .titolo{font-size:17px;font-weight:700;color:var(--navy)}
+.meta{color:var(--muted);font-size:14px;line-height:1.5;margin-top:4px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;vertical-align:middle}
+.badge.attesa{background:#fff1d6;color:#8a5a00}
+.badge.firmata{background:#e2f5e9;color:var(--ok)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:17px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none;margin:10px 0;background:var(--navy);color:#fff}
+.btn:active{opacity:.85}
+.btn.rosso{background:var(--red)}
+.btn.verde{background:#128c4a}
+.btn.chiaro{background:#e7edf7;color:var(--navy)}
+.btn.pericolo{background:#fff;color:var(--red);border:2px solid var(--red)}
+.btn.piccolo{padding:11px;font-size:15px}
+.riga-btn{display:flex;gap:10px}
+.riga-btn .btn{flex:1}
+label{display:block;font-size:14px;font-weight:700;color:var(--navy);margin:14px 0 6px}
+input,select,textarea{width:100%;font-size:17px;padding:13px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--navy2);border-color:var(--navy2)}
+.check{display:flex;align-items:flex-start;gap:12px;background:#f4f7fc;border:1.5px solid var(--line);border-radius:12px;padding:13px;margin:8px 0;font-size:16px}
+.check input{width:24px;height:24px;flex:0 0 auto;margin:0;accent-color:var(--red)}
+.avviso{background:var(--warn);border:1.5px solid #f0cf8a;border-radius:12px;padding:13px 14px;font-size:15px;line-height:1.5;margin:12px 0}
+.errore{background:#fde8ea;border:1.5px solid #f3aab2;color:#8c1220;border-radius:12px;padding:13px 14px;font-size:15px;line-height:1.5;margin:12px 0}
+.successo{background:#e2f5e9;border:1.5px solid #9fd8b4;color:#075c2c;border-radius:12px;padding:13px 14px;font-size:15px;line-height:1.5;margin:12px 0}
+.vuoto{text-align:center;color:var(--muted);padding:28px 16px;font-size:16px;line-height:1.55}
+pre.msg{white-space:pre-wrap;word-break:break-word;background:#f4f7fc;border:1.5px solid var(--line);border-radius:12px;padding:14px;font-family:inherit;font-size:15px;line-height:1.55;margin:8px 0}
+.qrbox{text-align:center;padding:8px 0}
+.qrbox img{width:min(280px,80vw);height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.codice{font-family:ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:1px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1.5px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:20;box-shadow:0 -4px 16px rgba(10,31,68,.10)}
+nav button{flex:1;background:none;border:0;padding:11px 2px 9px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;font-family:inherit}
+nav button .ico{display:block;font-size:21px;line-height:1.15}
+nav button.attivo{color:var(--red)}
+#scanner{width:100%;border-radius:14px;overflow:hidden;margin:10px 0}
+#scanner video{width:100%!important;border-radius:14px}
+.cartella{font-size:15px;font-weight:800;color:#fff;background:var(--navy);border-radius:12px;padding:11px 14px;margin:18px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+th{background:var(--navy);color:#fff;text-align:left;padding:9px}
+td{border-bottom:1px solid var(--line);padding:9px;vertical-align:top}
+td.prezzo,th.prezzo{text-align:right;white-space:nowrap;font-weight:700}
+#stampa{display:none}
+@media print{
+  body{background:#fff;padding:0}
+  header,nav,main{display:none!important}
+  #stampa{display:block;color:#000;font-family:Georgia,"Times New Roman",serif;padding:24px}
+  #stampa .testata{font-family:-apple-system,Arial,sans-serif;border-bottom:3px solid var(--red);padding-bottom:10px;margin-bottom:18px}
+  #stampa .testata .rm{font-size:26px;font-weight:800;font-style:italic;color:var(--navy)}
+  #stampa .testata .rm span{color:var(--red)}
+  #stampa h1{font-family:-apple-system,Arial,sans-serif;font-size:20px;color:var(--navy);margin:8px 0 0}
+  #stampa p{font-size:15px;line-height:1.65;text-align:justify}
+  #stampa .attesto{text-align:center;font-family:-apple-system,Arial,sans-serif;font-weight:800;letter-spacing:4px;color:var(--navy);font-size:17px}
+  #stampa .impronta{font-family:ui-monospace,Menlo,monospace;font-size:10.5px;word-break:break-all;background:#f2f2f2;padding:10px;border:1px solid #ccc}
+  #stampa .cert{font-family:-apple-system,Arial,sans-serif;background:#eef3f9;border:1.5px solid var(--navy);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.6}
+}
+</style>
+</head>
+<body>
+<header>
+  <img src="icona-vf.png" alt="" onerror="this.style.display='none'">
+  <div>
+    <h1>Scheda Visita VF</h1>
+    <div class="sub">Agente <b>Vincenzo Fierro</b> · RE/MAX Advisor</div>
+  </div>
+</header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<div id="stampa"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<script>
+"use strict";
+/* ================= Dati (solo su questo telefono) ================= */
+var DB_KEY = "schedaVisitaVF.v1";
+var LINK_BASE = "https://vincenzofierro-agente.github.io/scheda-visita/#";
+
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function tokenCasuale(n){var c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",s="",a=new Uint8Array(n);(window.crypto||{}).getRandomValues?crypto.getRandomValues(a):a.forEach(function(_,i){a[i]=Math.random()*256;});for(var i=0;i<n;i++)s+=c[a[i]%c.length];return s;}
+
+function caricaDB(){
+  try{
+    var raw=localStorage.getItem(DB_KEY);
+    if(raw){var db=JSON.parse(raw);if(db&&db.immobili&&db.clienti&&db.schede)return db;}
+  }catch(e){}
+  var db={versione:1,immobili:[
+      {id:uid(),comune:"Giugliano",indirizzo:"Via Pigna",prezzo:149000}, /* civico da completare da Vincenzo */
+      {id:uid(),comune:"Giugliano",indirizzo:"Via Giuseppe Di Vittorio 44",prezzo:180000}
+    ],clienti:[],schede:[]};
+  salvaDB(db);return db;
+}
+function salvaDB(db){try{localStorage.setItem(DB_KEY,JSON.stringify(db));}catch(e){alert("Impossibile salvare i dati sul telefono: "+e.message);}}
+var DB=caricaDB();
+
+/* ================= Utilità ================= */
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function euro(p){var n=Number(String(p).replace(/[^\d]/g,""));if(!n)return esc(p||"—");return "€ "+n.toLocaleString("it-IT");}
+function dataIT(iso){var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(iso||"");return m?m[3]+"/"+m[2]+"/"+m[1]:(iso||"");}
+function dataOraIT(iso){if(!iso)return "";var d=new Date(iso);return d.toLocaleDateString("it-IT")+" alle "+d.toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit",second:"2-digit"});}
+function clienteDi(s){return DB.clienti.filter(function(c){return c.id===s.clienteId;})[0]||null;}
+function immobileDi(id){return DB.immobili.filter(function(i){return i.id===id;})[0]||null;}
+/* Dati correnti della scheda: firmati = snapshot congelato; non firmati = dati aggiornati */
+function datiScheda(s){
+  if(s.stato==="firmata"&&s.snapshot)return s.snapshot;
+  var c=clienteDi(s);
+  return{
+    clienteNome:c?(c.nome+" "+c.cognome).trim():"(cliente eliminato)",
+    cellulare:c?c.cellulare:"",
+    data:s.data,ora:s.ora,
+    immobili:s.immobiliIds.map(immobileDi).filter(Boolean).map(function(i){return{comune:i.comune,indirizzo:i.indirizzo,prezzo:i.prezzo};})
+  };
+}
+function linkCliente(s){
+  var d=datiScheda(s);
+  var payload={n:d.clienteNome,c:d.cellulare,data:d.data,l:d.immobili.length?d.immobili[0].comune:"",
+    i:d.immobili.map(function(i){var p=Number(String(i.prezzo).replace(/[^\d]/g,""));return[i.comune,i.indirizzo,p||String(i.prezzo)];})};
+  var b64=btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
+    .replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  return LINK_BASE+b64;
+}
+function messaggioWhatsApp(s){
+  var d=datiScheda(s),primo=d.immobili[0]||{indirizzo:"",comune:""};
+  return "Salve, Le confermo l'appuntamento di "+dataIT(d.data)+" alle ore "+d.ora+
+    " per l'immobile sito in "+primo.indirizzo+", "+primo.comune+"\n"+
+    "Per confermare definitivamente l'appuntamento mi occorre un cenno di adesione a questo messaggio 👍🏼\n\n"+
+    "Questa è la scheda per la visita all'immobile da leggere, non occorre firmarla basta conservare il qr code qui in chat:\n"+
+    linkCliente(s)+"\n\n"+
+    "Al nostro incontro mi mostrerà questo QR code e, dopo la convalida, la visita verrà certificata così da poter accedere all'immobile.\n\n"+
+    "Questo è un servizio gratuito e non implica alcun costo.\n"+
+    "Saluti\nVincenzo Fierro";
+}
+function numeroWhatsApp(cell){
+  var n=String(cell||"").replace(/\D/g,"");
+  if(n.indexOf("00")===0)n=n.slice(2);
+  if(n.indexOf("39")!==0)n="39"+n;
+  return n;
+}
+async function copiaTesto(t,okMsg){
+  try{await navigator.clipboard.writeText(t);alert(okMsg||"Copiato.");}
+  catch(e){
+    var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");alert(okMsg||"Copiato.");}catch(e2){alert("Copia non riuscita: seleziona il testo e copialo a mano.");}
+    ta.remove();
+  }
+}
+
+/* ================= QR ================= */
+function qrDataURL(contenuto){
+  if(typeof qrcode==="undefined")return null;
+  try{
+    var qr=qrcode(0,"M");qr.addData(contenuto);qr.make();
+    var n=qr.getModuleCount(),scala=10,margine=4,dim=(n+margine*2)*scala;
+    var cv=document.createElement("canvas");cv.width=dim;cv.height=dim;
+    var ctx=cv.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,dim,dim);ctx.fillStyle="#0a1f44";
+    for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(qr.isDark(r,c))ctx.fillRect((c+margine)*scala,(r+margine)*scala,scala,scala);
+    return cv.toDataURL("image/png");
+  }catch(e){return null;}
+}
+async function condividiQR(s){
+  var url=qrDataURL(s.codice+":"+s.token);
+  if(!url){alert("QR non generabile ora (libreria non caricata, forse sei offline). Riprova con connessione.");return;}
+  try{
+    var blob=await(await fetch(url)).blob();
+    var file=new File([blob],"qr-"+s.codice+".png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:"QR code visita "+s.codice});
+      return;
+    }
+    throw new Error("share non disponibile");
+  }catch(e){
+    if(e&&e.name==="AbortError")return;
+    var a=document.createElement("a");a.href=url;a.download="qr-"+s.codice+".png";document.body.appendChild(a);a.click();a.remove();
+    alert("Immagine QR scaricata: allegala tu nella chat WhatsApp del cliente.");
+  }
+}
+
+/* ================= Navigazione ================= */
+var vista={sezione:"schede",schedaId:null,modificaId:null};
+var app=document.getElementById("app"),nav=document.getElementById("nav");
+var SEZIONI=[["schede","📋","Schede"],["immobili","🏠","Immobili"],["clienti","👤","Clienti"],["archivio","🗄️","Archivio"]];
+function disegnaNav(){
+  nav.innerHTML=SEZIONI.map(function(s){
+    return '<button data-sez="'+s[0]+'" class="'+(vista.sezione===s[0]?"attivo":"")+'"><span class="ico">'+s[1]+"</span>"+s[2]+"</button>";
+  }).join("");
+  nav.querySelectorAll("button").forEach(function(b){b.onclick=function(){fermaScanner();vista={sezione:b.dataset.sez,schedaId:null,modificaId:null};render();};});
+}
+function render(){
+  disegnaNav();window.scrollTo(0,0);
+  if(vista.schedaId)return vistaScheda(vista.schedaId);
+  if(vista.sezione==="schede")return vistaSchede();
+  if(vista.sezione==="immobili")return vistaImmobili();
+  if(vista.sezione==="clienti")return vistaClienti();
+  if(vista.sezione==="archivio")return vistaArchivio();
+}
+
+/* ================= Schede ================= */
+function cardScheda(s){
+  var d=datiScheda(s);
+  return '<div class="card" data-apri="'+s.id+'" style="cursor:pointer"><div class="titolo">'+esc(d.clienteNome)+
+    ' <span class="badge '+(s.stato==="firmata"?"firmata":"attesa")+'">'+(s.stato==="firmata"?"CERTIFICATA":"DA CERTIFICARE")+"</span></div>"+
+    '<div class="meta">📅 '+dataIT(d.data)+" alle "+esc(d.ora)+"<br>🏠 "+
+    d.immobili.map(function(i){return esc(i.indirizzo)+", "+esc(i.comune);}).join("<br>🏠 ")+
+    '<br>Codice <span class="codice">'+esc(s.codice)+"</span></div></div>";
+}
+function collegaCard(){
+  app.querySelectorAll("[data-apri]").forEach(function(el){el.onclick=function(){vista.schedaId=el.dataset.apri;render();};});
+}
+function vistaSchede(){
+  var aperte=DB.schede.filter(function(s){return s.stato!=="firmata";})
+    .sort(function(a,b){return(a.data+a.ora).localeCompare(b.data+b.ora);});
+  var h="<h2>Schede da certificare</h2>"+
+    '<button class="btn rosso" id="nuova">➕ Nuova scheda visita</button>';
+  h+=aperte.length?aperte.map(cardScheda).join(""):
+    '<div class="card vuoto">Nessuna scheda in attesa.<br>Crea la prima con il pulsante qui sopra.</div>';
+  h+='<h3>Backup dati</h3><div class="card"><div class="meta">I dati vivono <b>solo su questo telefono</b>: se cancelli i dati di Safari o cambi telefono, li perdi. Scarica ogni tanto una copia di sicurezza.</div>'+
+     '<div class="riga-btn"><button class="btn chiaro piccolo" id="export">⬇️ Scarica backup</button>'+
+     '<button class="btn chiaro piccolo" id="importBtn">⬆️ Ripristina backup</button></div>'+
+     '<input type="file" id="importFile" accept="application/json,.json" hidden></div>';
+  app.innerHTML=h;collegaCard();
+  document.getElementById("nuova").onclick=vistaNuovaScheda;
+  document.getElementById("export").onclick=esportaBackup;
+  var fi=document.getElementById("importFile");
+  document.getElementById("importBtn").onclick=function(){fi.click();};
+  fi.onchange=function(){if(fi.files[0])importaBackup(fi.files[0]);};
+}
+function vistaNuovaScheda(){
+  if(!DB.clienti.length){alert("Prima inserisci almeno un cliente nella sezione Clienti.");vista.sezione="clienti";render();return;}
+  if(!DB.immobili.length){alert("Prima inserisci almeno un immobile nella sezione Immobili.");vista.sezione="immobili";render();return;}
+  var oggi=new Date(),iso=oggi.toISOString().slice(0,10);
+  app.innerHTML="<h2>Nuova scheda visita</h2><div class='card'>"+
+    "<label>Cliente</label><select id='f-cliente'>"+DB.clienti.map(function(c){
+      return '<option value="'+c.id+'">'+esc(c.nome+" "+c.cognome)+" — "+esc(c.cellulare)+"</option>";}).join("")+"</select>"+
+    "<label>Immobili (fino a 3)</label>"+DB.immobili.map(function(i){
+      return '<label class="check"><input type="checkbox" class="f-imm" value="'+i.id+'"><span><b>'+esc(i.indirizzo)+"</b>, "+esc(i.comune)+" — "+euro(i.prezzo)+"</span></label>";}).join("")+
+    "<label>Data appuntamento</label><input type='date' id='f-data' value='"+iso+"'>"+
+    "<label>Ora appuntamento</label><input type='time' id='f-ora' value='10:00'>"+
+    '<button class="btn rosso" id="crea">Crea scheda, link e QR</button>'+
+    '<button class="btn chiaro" id="annulla">Annulla</button></div>';
+  document.getElementById("annulla").onclick=render;
+  document.getElementById("crea").onclick=function(){
+    var imm=[].slice.call(app.querySelectorAll(".f-imm:checked")).map(function(x){return x.value;});
+    var data=document.getElementById("f-data").value,ora=document.getElementById("f-ora").value;
+    if(!imm.length)return alert("Seleziona almeno un immobile.");
+    if(imm.length>3)return alert("Massimo 3 immobili per scheda.");
+    if(!data||!ora)return alert("Inserisci data e ora dell'appuntamento.");
+    var codice;do{codice="SV-"+tokenCasuale(6);}while(DB.schede.some(function(s){return s.codice===codice;}));
+    var s={id:uid(),codice:codice,token:tokenCasuale(10),
+      clienteId:document.getElementById("f-cliente").value,immobiliIds:imm,
+      data:data,ora:ora,stato:"da-firmare",partecipanti:[],certificataIl:null,snapshot:null,
+      creataIl:new Date().toISOString()};
+    DB.schede.push(s);salvaDB(DB);vista.schedaId=s.id;render();
+  };
+}
+
+/* ================= Dettaglio scheda ================= */
+function vistaScheda(id){
+  var s=DB.schede.filter(function(x){return x.id===id;})[0];
+  if(!s){vista.schedaId=null;render();return;}
+  var d=datiScheda(s),firmata=s.stato==="firmata";
+  var qr=qrDataURL(s.codice+":"+s.token);
+  var h='<button class="btn chiaro piccolo" id="indietro">⬅️ Indietro</button>'+
+    "<h2>"+esc(d.clienteNome)+' <span class="badge '+(firmata?"firmata":"attesa")+'">'+(firmata?"CERTIFICATA":"DA CERTIFICARE")+"</span></h2>"+
+    '<div class="card"><div class="meta">📅 Appuntamento: <b>'+dataIT(d.data)+" alle "+esc(d.ora)+"</b><br>"+
+    "📱 Cellulare: "+esc(d.cellulare)+"<br>"+
+    d.immobili.map(function(i){return "🏠 "+esc(i.indirizzo)+", "+esc(i.comune)+" — "+euro(i.prezzo);}).join("<br>")+
+    '<br>Codice scheda: <span class="codice">'+esc(s.codice)+"</span>"+
+    (firmata?"<br>✅ Visita certificata il <b>"+dataOraIT(s.certificataIl)+"</b>":"")+"</div>";
+  if(firmata&&s.partecipanti&&s.partecipanti.length){
+    h+="<h3>Partecipanti aggiuntivi</h3><div class='meta'>"+s.partecipanti.map(function(p){
+      return "👤 "+esc(p.nome+" "+p.cognome)+(p.cellulare?" — "+esc(p.cellulare):"");}).join("<br>")+"</div>";
+  }
+  h+="</div>";
+  if(!firmata){
+    h+='<div class="card"><h3 style="margin-top:0">QR code del cliente</h3><div class="qrbox">'+
+      (qr?'<img src="'+qr+'" alt="QR code scheda">':
+        '<div class="errore">QR non generabile: la libreria non si è caricata (forse sei offline). Collegati a internet e ricarica la pagina.</div>')+
+      '</div><div class="meta" style="text-align:center">Codice di riserva (solo per te): <span class="codice">'+esc(s.token)+"</span></div>"+
+      '<div class="avviso">Su WhatsApp messaggio e immagine QR si inviano <b>separatamente</b>: prima invia il messaggio con il link, poi condividi l\'immagine del QR nella stessa chat.</div>'+
+      '<button class="btn verde" id="wa">💬 1 · Invia messaggio su WhatsApp</button>'+
+      '<button class="btn" id="qrshare">🖼️ 2 · Condividi immagine QR</button>'+
+      '<div class="riga-btn"><button class="btn chiaro piccolo" id="copymsg">Copia messaggio</button>'+
+      '<button class="btn chiaro piccolo" id="copylink">Copia link scheda</button></div>'+
+      "<h3>Anteprima messaggio</h3><pre class='msg'>"+esc(messaggioWhatsApp(s))+"</pre></div>"+
+      '<div class="card"><h3 style="margin-top:0">Certifica la visita</h3>'+
+      '<div class="meta">All\'incontro, prima di inquadrare il QR del cliente, segna chi è presente con lui.</div>'+
+      '<div id="partecipanti"></div>'+
+      '<button class="btn chiaro piccolo" id="addpart">➕ Aggiungi partecipante (max 3)</button>'+
+      '<label class="check"><input type="checkbox" id="dasolo"><span>Il cliente è da solo, nessun partecipante aggiuntivo</span></label>'+
+      '<button class="btn rosso" id="procedi">Conferma partecipanti e procedi alla scansione</button>'+
+      '<div id="scanarea"></div></div>'+
+      '<button class="btn pericolo" id="elimina">🗑️ Cancella questa scheda</button>';
+  }else{
+    h+='<div class="card"><div class="meta">Scheda firmata: non modificabile e non cancellabile.</div>'+
+      '<button class="btn rosso" id="stampaBtn">🖨️ Stampa / Salva PDF certificata</button></div>';
+  }
+  app.innerHTML=h;
+  document.getElementById("indietro").onclick=function(){fermaScanner();vista.schedaId=null;render();};
+  if(firmata){
+    document.getElementById("stampaBtn").onclick=function(){stampaScheda(s);};
+    return;
+  }
+  document.getElementById("wa").onclick=function(){
+    window.open("https://wa.me/"+numeroWhatsApp(d.cellulare)+"?text="+encodeURIComponent(messaggioWhatsApp(s)),"_blank");
+  };
+  document.getElementById("qrshare").onclick=function(){condividiQR(s);};
+  document.getElementById("copymsg").onclick=function(){copiaTesto(messaggioWhatsApp(s),"Messaggio copiato.");};
+  document.getElementById("copylink").onclick=function(){copiaTesto(linkCliente(s),"Link scheda copiato.");};
+  document.getElementById("elimina").onclick=function(){
+    if(confirm("Cancellare definitivamente questa scheda? Il QR non certificherà più la visita. Cliente e immobili restano in archivio.")){
+      DB.schede=DB.schede.filter(function(x){return x.id!==s.id;});salvaDB(DB);
+      vista.schedaId=null;render();
+    }
+  };
+  /* Partecipanti */
+  var box=document.getElementById("partecipanti"),nPart=0;
+  function aggiungiPartecipante(){
+    if(nPart>=3)return alert("Massimo 3 partecipanti aggiuntivi.");
+    nPart++;
+    var div=document.createElement("div");
+    div.innerHTML="<label>Partecipante "+nPart+" — nome</label><input class='p-nome' autocomplete='off'>"+
+      "<label>Cognome</label><input class='p-cognome' autocomplete='off'>"+
+      "<label>Cellulare (facoltativo)</label><input class='p-cell' type='tel' autocomplete='off'>";
+    box.appendChild(div);
+    document.getElementById("dasolo").checked=false;
+  }
+  document.getElementById("addpart").onclick=aggiungiPartecipante;
+  document.getElementById("procedi").onclick=function(){
+    var parti=[],errore="";
+    box.querySelectorAll("div").forEach(function(div){
+      var nome=div.querySelector(".p-nome").value.trim(),
+          cog=div.querySelector(".p-cognome").value.trim(),
+          cell=div.querySelector(".p-cell").value.trim();
+      if(!nome&&!cog&&!cell)return;
+      if(!nome||!cog)errore="Per ogni partecipante servono nome e cognome.";
+      else parti.push({nome:nome,cognome:cog,cellulare:cell});
+    });
+    if(errore)return alert(errore);
+    if(!parti.length&&!document.getElementById("dasolo").checked)
+      return alert("Inserisci i partecipanti presenti oppure conferma che il cliente è da solo.");
+    mostraScanner(s,parti);
+  };
+}
+
+/* ================= Scansione e certificazione ================= */
+var scanner=null;
+function fermaScanner(){
+  if(scanner){var sc=scanner;scanner=null;sc.stop().catch(function(){}).then(function(){try{sc.clear();}catch(e){}});}
+}
+function certifica(s,parti){
+  fermaScanner();
+  s.partecipanti=parti;
+  s.snapshot=datiScheda(s);
+  s.stato="firmata";
+  s.certificataIl=new Date().toISOString();
+  salvaDB(DB);
+  alert("✅ Visita certificata il "+dataOraIT(s.certificataIl)+". La scheda è ora nell'Archivio firmate.");
+  vista.sezione="archivio";render();
+}
+function mostraScanner(s,parti){
+  var area=document.getElementById("scanarea");
+  area.innerHTML='<h3>Inquadra il QR mostrato dal cliente</h3><div id="scanner"></div>'+
+    '<div id="scanmsg"></div>'+
+    '<button class="btn" id="avvia">📷 Avvia fotocamera</button>'+
+    "<label>Oppure codice di riserva (solo in presenza del cliente)</label>"+
+    '<input id="manuale" autocomplete="off" autocapitalize="characters" placeholder="Codice di riserva della scheda">'+
+    '<div class="avviso">Usa il codice di riserva solo se la fotocamera non funziona e il cliente è davanti a te: certifica la visita come la scansione.</div>'+
+    '<button class="btn chiaro" id="verificaManuale">Verifica codice e certifica</button>';
+  area.scrollIntoView({behavior:"smooth"});
+  function msg(html){document.getElementById("scanmsg").innerHTML=html;}
+  function controlla(testo){
+    testo=String(testo||"").trim();
+    if(testo===s.codice+":"+s.token){certifica(s,parti);return true;}
+    msg('<div class="errore">❌ QR non valido per questa scheda. Controlla che il cliente mostri il QR ricevuto per questo appuntamento.</div>');
+    return false;
+  }
+  document.getElementById("verificaManuale").onclick=function(){
+    var v=document.getElementById("manuale").value.trim().toUpperCase();
+    if(v===s.token.toUpperCase()||v===(s.codice+":"+s.token).toUpperCase())certifica(s,parti);
+    else msg('<div class="errore">❌ Codice di riserva non corretto per questa scheda.</div>');
+  };
+  document.getElementById("avvia").onclick=function(){
+    if(typeof Html5Qrcode==="undefined"){
+      msg('<div class="errore">Scanner non caricato (forse sei offline). Usa il codice di riserva oppure riprova con connessione.</div>');return;
+    }
+    if(!window.isSecureContext){
+      msg('<div class="errore">La fotocamera richiede una pagina sicura (HTTPS). Apri l\'app dal suo indirizzo GitHub Pages.</div>');return;
+    }
+    fermaScanner();
+    scanner=new Html5Qrcode("scanner");
+    scanner.start({facingMode:"environment"},{fps:10,qrbox:{width:240,height:240}},
+      function(testo){if(controlla(testo))fermaScanner();},
+      function(){}
+    ).catch(function(e){
+      scanner=null;
+      msg('<div class="errore">Fotocamera non avviata ('+esc(e&&e.message||e)+'). Consenti l\'accesso alla fotocamera in Safari, oppure usa il codice di riserva.</div>');
+    });
+  };
+}
+
+/* ================= Immobili ================= */
+function vistaImmobili(){
+  var h="<h2>Immobili</h2>";
+  h+=DB.immobili.length?DB.immobili.map(function(i){
+    return '<div class="card"><div class="titolo">'+esc(i.indirizzo)+'</div><div class="meta">'+
+      esc(i.comune)+" — <b>"+euro(i.prezzo)+"</b></div>"+
+      '<div class="riga-btn"><button class="btn chiaro piccolo" data-mod="'+i.id+'">✏️ Modifica</button>'+
+      '<button class="btn pericolo piccolo" data-del="'+i.id+'">🗑️ Elimina</button></div></div>';
+  }).join(""):'<div class="card vuoto">Nessun immobile in database.</div>';
+  var m=vista.modificaId?immobileDi(vista.modificaId):null;
+  h+='<div class="card"><h3 style="margin-top:0">'+(m?"Modifica immobile":"➕ Nuovo immobile")+"</h3>"+
+    "<label>Comune</label><input id='i-comune' value='"+esc(m?m.comune:"")+"'>"+
+    "<label>Indirizzo</label><input id='i-indirizzo' value='"+esc(m?m.indirizzo:"")+"'>"+
+    "<label>Prezzo (€)</label><input id='i-prezzo' type='number' inputmode='numeric' value='"+esc(m?m.prezzo:"")+"'>"+
+    '<button class="btn rosso" id="i-salva">'+(m?"Salva modifiche":"Aggiungi immobile")+"</button>"+
+    (m?'<button class="btn chiaro" id="i-annulla">Annulla modifica</button>':"")+"</div>";
+  app.innerHTML=h;
+  app.querySelectorAll("[data-mod]").forEach(function(b){b.onclick=function(){vista.modificaId=b.dataset.mod;render();};});
+  app.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){
+    var usato=DB.schede.some(function(s){return s.stato!=="firmata"&&s.immobiliIds.indexOf(b.dataset.del)>=0;});
+    if(usato)return alert("Questo immobile è in una scheda non ancora certificata: cancella o certifica prima quella scheda.");
+    if(confirm("Eliminare questo immobile? Le schede già firmate restano invariate.")){
+      DB.immobili=DB.immobili.filter(function(i){return i.id!==b.dataset.del;});
+      if(vista.modificaId===b.dataset.del)vista.modificaId=null;
+      salvaDB(DB);render();
+    }
+  };});
+  if(m)document.getElementById("i-annulla").onclick=function(){vista.modificaId=null;render();};
+  document.getElementById("i-salva").onclick=function(){
+    var comune=document.getElementById("i-comune").value.trim(),
+        indirizzo=document.getElementById("i-indirizzo").value.trim(),
+        prezzo=Number(document.getElementById("i-prezzo").value);
+    if(!comune||!indirizzo)return alert("Inserisci comune e indirizzo.");
+    if(!prezzo||prezzo<=0)return alert("Inserisci un prezzo valido.");
+    if(m){m.comune=comune;m.indirizzo=indirizzo;m.prezzo=prezzo;}
+    else DB.immobili.push({id:uid(),comune:comune,indirizzo:indirizzo,prezzo:prezzo});
+    vista.modificaId=null;salvaDB(DB);render();
+  };
+}
+
+/* ================= Clienti ================= */
+function vistaClienti(){
+  var h="<h2>Clienti</h2>";
+  h+=DB.clienti.length?DB.clienti.map(function(c){
+    return '<div class="card"><div class="titolo">'+esc(c.nome+" "+c.cognome)+'</div><div class="meta">📱 '+
+      esc(c.cellulare)+"</div>"+
+      '<div class="riga-btn"><button class="btn chiaro piccolo" data-mod="'+c.id+'">✏️ Modifica</button>'+
+      '<button class="btn pericolo piccolo" data-del="'+c.id+'">🗑️ Elimina</button></div></div>';
+  }).join(""):'<div class="card vuoto">Nessun cliente in database.<br>Aggiungi il primo qui sotto.</div>';
+  var m=vista.modificaId?DB.clienti.filter(function(c){return c.id===vista.modificaId;})[0]:null;
+  h+='<div class="card"><h3 style="margin-top:0">'+(m?"Modifica cliente":"➕ Nuovo cliente")+"</h3>"+
+    "<label>Nome</label><input id='c-nome' value='"+esc(m?m.nome:"")+"' autocomplete='off'>"+
+    "<label>Cognome</label><input id='c-cognome' value='"+esc(m?m.cognome:"")+"' autocomplete='off'>"+
+    "<label>Cellulare</label><input id='c-cell' type='tel' value='"+esc(m?m.cellulare:"")+"' autocomplete='off'>"+
+    '<button class="btn rosso" id="c-salva">'+(m?"Salva modifiche":"Aggiungi cliente")+"</button>"+
+    (m?'<button class="btn chiaro" id="c-annulla">Annulla modifica</button>':"")+"</div>";
+  app.innerHTML=h;
+  app.querySelectorAll("[data-mod]").forEach(function(b){b.onclick=function(){vista.modificaId=b.dataset.mod;render();};});
+  app.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){
+    var usato=DB.schede.some(function(s){return s.stato!=="firmata"&&s.clienteId===b.dataset.del;});
+    if(usato)return alert("Questo cliente ha una scheda non ancora certificata: cancella o certifica prima quella scheda.");
+    if(confirm("Eliminare questo cliente? Le schede già firmate restano invariate.")){
+      DB.clienti=DB.clienti.filter(function(c){return c.id!==b.dataset.del;});
+      if(vista.modificaId===b.dataset.del)vista.modificaId=null;
+      salvaDB(DB);render();
+    }
+  };});
+  if(m)document.getElementById("c-annulla").onclick=function(){vista.modificaId=null;render();};
+  document.getElementById("c-salva").onclick=function(){
+    var nome=document.getElementById("c-nome").value.trim(),
+        cognome=document.getElementById("c-cognome").value.trim(),
+        cell=document.getElementById("c-cell").value.trim();
+    if(!nome||!cognome)return alert("Inserisci nome e cognome.");
+    if(cell.replace(/\D/g,"").length<9)return alert("Inserisci un numero di cellulare valido.");
+    if(m){m.nome=nome;m.cognome=cognome;m.cellulare=cell;}
+    else DB.clienti.push({id:uid(),nome:nome,cognome:cognome,cellulare:cell});
+    vista.modificaId=null;salvaDB(DB);render();
+  };
+}
+
+/* ================= Archivio firmate ================= */
+function vistaArchivio(){
+  var firmate=DB.schede.filter(function(s){return s.stato==="firmata";})
+    .sort(function(a,b){return String(b.certificataIl).localeCompare(String(a.certificataIl));});
+  var h="<h2>Archivio schede firmate</h2>";
+  if(!firmate.length){
+    h+='<div class="card vuoto">Nessuna visita certificata per ora.<br>Le schede firmate compariranno qui, raggruppate per immobile.</div>';
+  }else{
+    var gruppi={},ordine=[];
+    firmate.forEach(function(s){
+      datiScheda(s).immobili.forEach(function(i){
+        var chiave=i.indirizzo+", "+i.comune;
+        if(!gruppi[chiave]){gruppi[chiave]=[];ordine.push(chiave);}
+        if(gruppi[chiave].indexOf(s)<0)gruppi[chiave].push(s);
+      });
+    });
+    ordine.sort().forEach(function(chiave){
+      h+='<div class="cartella">📁 '+esc(chiave)+" ("+gruppi[chiave].length+")</div>"+
+        gruppi[chiave].map(cardScheda).join("");
+    });
+  }
+  app.innerHTML=h;collegaCard();
+}
+
+/* ================= Stampa / PDF ================= */
+function testoCanonico(s){
+  var d=datiScheda(s);
+  return ["Scheda visita immobile","Codice: "+s.codice,
+    "Cliente: "+d.clienteNome,"Cellulare: "+d.cellulare,
+    "Data appuntamento: "+dataIT(d.data)+" ore "+d.ora,
+    "Immobili: "+d.immobili.map(function(i){return i.comune+" | "+i.indirizzo+" | "+euro(i.prezzo);}).join("; "),
+    "Partecipanti: "+((s.partecipanti||[]).map(function(p){return p.nome+" "+p.cognome+(p.cellulare?" ("+p.cellulare+")":"");}).join(", ")||"nessuno"),
+    "Certificata il: "+dataOraIT(s.certificataIl)].join("\n");
+}
+async function improntaSHA256(testo){
+  try{
+    var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(testo));
+    return [].slice.call(new Uint8Array(buf)).map(function(b){return("0"+b.toString(16)).slice(-2);}).join("");
+  }catch(e){return "(non calcolabile su questo dispositivo)";}
+}
+async function stampaScheda(s){
+  var d=datiScheda(s),luogo=d.immobili.length?d.immobili[0].comune:"";
+  var hash=await improntaSHA256(testoCanonico(s));
+  document.getElementById("stampa").innerHTML=
+    '<div class="testata"><div class="rm">RE<span>/</span>MAX</div>'+
+    "<div>Agente Vincenzo Fierro — Advisor srl</div><h1>Scheda visita immobile</h1></div>"+
+    "<p>Io sottoscritto/a <b>"+esc(d.clienteNome)+"</b><br>cellulare: <b>"+esc(d.cellulare)+"</b></p>"+
+    '<p class="attesto">ATTESTO</p>'+
+    "<p>che in data <b>"+dataIT(d.data)+"</b> accompagnato/a dall'agente Vincenzo Fierro, operante per conto dell'agenzia Advisor srl con sede in Via Stendhal, 9. Napoli (NA) - Tel 08119370940 - Partita IVA 07994071210, ho visitato gli immobili di seguito elencati e che nel caso di acquisto, affitto o locazione, di uno o più degli immobili portati riconosco l'Agenzia suddetta quale unica avente diritto alla mediazione.</p>"+
+    "<table><thead><tr><th>Comune</th><th>Indirizzo</th><th class='prezzo'>Prezzo</th></tr></thead><tbody>"+
+    d.immobili.map(function(i){return "<tr><td>"+esc(i.comune)+"</td><td>"+esc(i.indirizzo)+"</td><td class='prezzo'>"+euro(i.prezzo)+"</td></tr>";}).join("")+
+    "</tbody></table>"+
+    "<p>Questo servizio è gratuito e non comporta alcun pagamento. La provvigione per intermediazione immobiliare verrà pattuita con l'agente in fase di trattativa e riconosciuta solo ed esclusivamente in caso di esito positivo della mediazione.</p>"+
+    "<p>Ai sensi dell'art. 1755 c.c., l'agente immobiliare ha diritto alla provvigione anche qualora, successivamente alla visita, l'affare venga concluso direttamente con il venditore per effetto del suo intervento.</p>"+
+    "<p>Privacy: il cliente dichiara di aver preso visione dell'informativa sul trattamento dei dati personali resa ai sensi degli artt. 13 e 14 del Regolamento UE 2016/679 (GDPR), per le finalità connesse alla presente visita e all'eventuale trattativa</p>"+
+    "<p>"+esc(luogo)+", "+dataIT(d.data)+"</p>"+
+    "<p><b>FIRMA</b> [consenso con passaggio qr code]</p>"+
+    '<div class="cert"><b>Certificazione visita</b><br>Codice scheda: <span class="codice">'+esc(s.codice)+"</span><br>"+
+    "Convalida QR: <b>"+dataOraIT(s.certificataIl)+"</b> (ora italiana)<br>"+
+    "Partecipanti aggiuntivi: "+((s.partecipanti||[]).length?
+      s.partecipanti.map(function(p){return esc(p.nome+" "+p.cognome)+(p.cellulare?" — "+esc(p.cellulare):"");}).join("; "):"nessuno")+"</div>"+
+    "<p style='font-family:-apple-system,Arial,sans-serif;font-size:13px'>Impronta SHA-256 del contenuto della scheda (se il documento viene modificato, l'impronta non corrisponde più a quella rigenerata dall'archivio):</p>"+
+    '<div class="impronta">'+esc(hash)+"</div>";
+  window.print();
+}
+
+/* ================= Backup ================= */
+function esportaBackup(){
+  var blob=new Blob([JSON.stringify(DB,null,2)],{type:"application/json"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="backup-scheda-visita-vf.json";document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+}
+function importaBackup(file){
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var db=JSON.parse(r.result);
+      if(!db||!Array.isArray(db.immobili)||!Array.isArray(db.clienti)||!Array.isArray(db.schede))
+        throw new Error("formato non valido");
+      if(!confirm("Ripristinare il backup? I dati attuali sul telefono verranno sostituiti."))return;
+      DB=db;salvaDB(DB);vista={sezione:"schede",schedaId:null,modificaId:null};render();
+      alert("✅ Backup ripristinato.");
+    }catch(e){alert("File di backup non valido: "+e.message);}
+  };
+  r.readAsText(file);
+}
+
+render();
+</script>
+</body>
+</html>
