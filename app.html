@@ -58,8 +58,11 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px s
 .modal-box{background:var(--surface);color:var(--text);width:100%;max-width:768px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:20px}
 #reader{width:100%;border-radius:12px;overflow:hidden;background:#000;min-height:260px}
 .folder{display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--surface);color:var(--text);border:1px solid var(--border);margin:6px 0;text-align:left}
-.iconprev{width:80px;height:80px;border-radius:18px;object-fit:cover}
 .hash{word-break:break-all;font-family:monospace;font-size:12px}
+.backup-alert{position:fixed;inset:0;background:rgba(11,47,87,.55);z-index:120;display:flex;align-items:center;justify-content:center;padding:18px}
+.backup-alert-box{background:var(--surface);color:var(--text);width:100%;max-width:520px;border-radius:18px;box-shadow:var(--shadow);padding:22px;border-top:6px solid var(--red)}
+.backup-alert-box h2{display:flex;align-items:center;gap:10px}.backup-alert-box h2 svg{width:28px;height:28px;color:var(--red);flex:none}
+.backup-alert-actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}.backup-close{float:right;background:none;color:var(--dim);font-size:22px;padding:2px 8px}
 @media(max-width:520px){.header-left{font-size:20px;padding:14px 12px}.counters{gap:7px}.counter{padding:10px 4px}}
 </style>
 </head>
@@ -67,6 +70,7 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px s
 <div class="wrap" id="app"></div>
 <nav class="nav" id="nav"></nav>
 <div id="modal"></div>
+<div id="backup-alert"></div>
 <script>
 'use strict';
 var LS='schedaVisitaVF.v1';
@@ -81,7 +85,33 @@ var db;
 try{db=JSON.parse(localStorage.getItem(LS))||seed()}catch(e){db=seed()}
 if(!db.settings)db.settings={linkBase:DEFAULT_BASE};
 function save(){localStorage.setItem(LS,JSON.stringify(db))}
-save();
+/* ---------- AVVISO BACKUP OGNI 15 GIORNI ---------- */
+var BACKUP_DAYS=15,DAY_MS=24*60*60*1000;
+function backupInfo(){if(!db.settings.backup)db.settings.backup={};var b=db.settings.backup;
+if(!b.firstOpen)b.firstOpen=new Date().toISOString();return b}
+backupInfo();save();
+function backupBaseTime(){var b=backupInfo();return new Date(b.lastBackup||b.firstOpen).getTime()}
+function backupDue(now){now=now||Date.now();var b=backupInfo();
+if(b.snoozeUntil&&now<new Date(b.snoozeUntil).getTime())return false;
+return now-backupBaseTime()>=BACKUP_DAYS*DAY_MS}
+function nextBackupAlertDays(now){now=now||Date.now();var b=backupInfo();
+var target=backupBaseTime()+BACKUP_DAYS*DAY_MS;
+if(b.snoozeUntil)target=Math.max(target,new Date(b.snoozeUntil).getTime());
+return Math.max(0,Math.ceil((target-now)/DAY_MS))}
+function fmtBackupDate(iso){if(!iso)return'';return new Date(iso).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'})}
+function showBackupAlert(){var box=document.getElementById('backup-alert');if(!box)return;
+if(!backupDue()){box.innerHTML='';return}
+var b=backupInfo();
+box.innerHTML='<div class="backup-alert" role="dialog" aria-modal="true" aria-label="Avviso backup"><div class="backup-alert-box">'
++'<button class="backup-close" aria-label="Chiudi avviso" onclick="closeBackupAlert()">×</button>'
++'<h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>È ora di fare un backup</h2>'
++'<p>I dati di questa app (immobili, clienti e schede firmate) sono salvati solo su questo telefono. Scarica una copia di backup ogni 15 giorni, così non perdi nulla se cambi telefono o se i dati di Safari vengono cancellati.</p>'
++(b.lastBackup?'<p class="dim">Ultimo backup: <b>'+fmtBackupDate(b.lastBackup)+'</b>.</p>':'<p class="dim">Non hai ancora eseguito nessun backup.</p>')
++'<div class="backup-alert-actions"><button class="btn-red full" onclick="goBackupFromAlert()">Vai al Backup</button>'
++'<button class="btn-outline full" onclick="snoozeBackupAlert()">Ricordamelo domani</button></div></div></div>'}
+function closeBackupAlert(){document.getElementById('backup-alert').innerHTML=''}
+function snoozeBackupAlert(){var b=backupInfo();b.snoozeUntil=new Date(Date.now()+DAY_MS).toISOString();save();closeBackupAlert()}
+function goBackupFromAlert(){closeBackupAlert();goTab('backup')}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function fmtPrice(p){var n=Number(String(p).replace(/[^\d.,-]/g,'').replace(/\./g,'').replace(',','.'));if(!isFinite(n)||!n)return esc(p||'—');return '€ '+n.toLocaleString('it-IT')}
 function fmtDateLong(d){if(!d)return'';var x=new Date(d+'T12:00:00');return x.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
@@ -93,9 +123,10 @@ function headerHTML(){return '<div class="header"><div class="header-top"><div c
 var ICONS={schede:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 12h6M9 16h4"/></svg>',
 immobili:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg>',
 clienti:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',
-archivio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"/></svg>'};
+archivio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h18v5H3zM5 9v11h14V9M10 13h4"/></svg>',
+backup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13h5l2 3h4l2-3h5"/><path d="M5.5 5.1 3 13v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6l-2.5-7.9A2 2 0 0 0 16.6 4H7.4a2 2 0 0 0-1.9 1.1Z"/><path d="M6 17h.01"/></svg>'};
 function renderNav(){var signed=db.visits.filter(function(v){return v.status==='firmata'}).length;
-var tabs=[['schede','Schede'],['immobili','Immobili'],['clienti','Clienti'],['archivio','Archivio']];
+var tabs=[['schede','Schede'],['immobili','Immobili'],['clienti','Clienti'],['archivio','Archivio'],['backup','Backup']];
 document.getElementById('nav').innerHTML=tabs.map(function(t){return '<button class="'+(state.tab===t[0]&&!state.detail?'active':'')+'" onclick="goTab(\''+t[0]+'\')">'+ICONS[t[0]]+t[1]+(t[0]==='archivio'&&signed?'<span class="badge">'+signed+'</span>':'')+'</button>'}).join('')}
 function goTab(t){stopScanner();state.tab=t;state.detail=null;state.preview=false;state.archiveFolder=null;render()}
 function getVisit(id){return db.visits.find(function(v){return v.id===id})}
@@ -103,6 +134,7 @@ function render(){renderNav();var el=document.getElementById('app');
 if(state.detail){el.innerHTML=headerHTML()+detailHTML(getVisit(state.detail))}else if(state.tab==='schede'){el.innerHTML=headerHTML()+schedeHTML()}
 else if(state.tab==='immobili'){el.innerHTML=headerHTML()+immobiliHTML()}
 else if(state.tab==='clienti'){el.innerHTML=headerHTML()+clientiHTML()}
+else if(state.tab==='backup'){el.innerHTML=headerHTML()+backupHTML()}
 else{el.innerHTML=headerHTML()+archivioHTML()}
 if(state.detail&&!state.preview&&getVisit(state.detail)&&getVisit(state.detail).status!=='firmata')drawQR(getVisit(state.detail));
 renderModal();window.scrollTo(0,state.keepScroll||0);state.keepScroll=0}
@@ -123,11 +155,18 @@ var h='<div class="card"><h2>Come funziona</h2><ol>'
 if(state.formNew)h+=newFormHTML();
 if(!open.length){h+='<div class="card dashed">Nessuna visita in corso. Crea la prima scheda: scegli cliente, fino a 3 immobili, data e ora.</div>'}
 else{h+=open.map(visitCardHTML).join('')}
-h+='<div class="card"><div class="row"><img class="iconprev" src="icona-vf.png" alt="Icona VF Scheda Visita"><div class="grow"><h3>Icona per la home</h3><p class="dim">Icona VF Scheda Visita, in stile con le tue altre automazioni. Scaricala per usarla sulla home dell\'iPhone.</p><a class="btn btn-blue" href="icona-vf.png" download="icona-vf-scheda-visita.png">Scarica icona</a></div></div></div>'
-+'<div class="card"><h3>Backup dati</h3><p class="dim small">I dati sono salvati su questo telefono. Scarica ogni tanto una copia di backup e ripristinala se cambi telefono.</p>'
-+'<div class="row"><button class="btn-outline" onclick="exportBackup()">Scarica backup</button>'
-+'<label class="btn btn-outline" style="cursor:pointer">Ripristina backup<input type="file" accept="application/json" style="display:none" onchange="importBackup(event)"></label></div></div>';
 return h}
+/* ---------- BACKUP ---------- */
+function backupHTML(){
+return '<div class="card"><h2>Backup dati</h2>'
++'<p class="dim">I dati di questa app sono salvati su questo telefono. Scarica ogni tanto una copia di backup: il file viene salvato nella cartella Download dell\'iPhone, la ritrovi nell\'app File.</p>'
++'<p class="dim">Se cambi telefono, o se i dati di Safari vengono cancellati, puoi ripristinare tutto da quella copia con il pulsante Ripristina backup, scegliendo il file scaricato.</p>'
++(function(){var b=backupInfo();var n=nextBackupAlertDays();
+return '<p>'+(b.lastBackup?'Ultimo backup: <b>'+fmtBackupDate(b.lastBackup)+'</b>.':'<b>Nessun backup ancora eseguito.</b>')
++'<br><span class="dim">'+(backupDue()?'Avviso backup: <b>da fare ora</b>.':'Prossimo avviso tra '+n+(n===1?' giorno':' giorni')+'.')+'</span></p>'})()
++'<div class="row"><button class="btn-blue" onclick="exportBackup()">Scarica backup</button>'
++'<label class="btn btn-outline" style="cursor:pointer">Ripristina backup<input type="file" accept="application/json" style="display:none" onchange="importBackup(event)"></label></div>'
++'<p class="dim small">Consiglio: conserva la copia anche fuori dal telefono, ad esempio inviandola a te stesso su WhatsApp o per email.</p></div>'}
 function toggleNew(){state.formNew=!state.formNew;state.errors={};render()}
 function newFormHTML(){
 var h='<div class="card"><h2>Nuova scheda visita</h2><label>Cliente</label>';
@@ -183,8 +222,10 @@ return '<div class="card redbox"><p><b>Cancellare definitivamente la scheda di '
 +'<div class="row"><button class="btn-red" onclick="deleteVisit(\''+v.id+'\')">Sì, cancella tutto</button>'
 +'<button class="btn-ghost" onclick="state.confirmDeleteVisit=null;render()">Annulla</button></div></div>'}
 function deleteVisit(id){db.visits=db.visits.filter(function(v){return v.id!==id});save();state.confirmDeleteVisit=null;state.detail=null;render()}
-function exportBackup(){var blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-scheda-visita.json';a.click()}
-function importBackup(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var data=JSON.parse(r.result);if(data&&data.properties&&data.clients&&data.visits){db=data;if(!db.settings)db.settings={linkBase:DEFAULT_BASE};save();render();alert('Backup ripristinato.')}else alert('File di backup non valido.')}catch(e){alert('File di backup non valido.')}};r.readAsText(f)}
+function exportBackup(){var b=backupInfo();b.lastBackup=new Date().toISOString();delete b.snoozeUntil;save();
+var blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-scheda-visita.json';a.click();
+closeBackupAlert();state.keepScroll=window.scrollY;render()}
+function importBackup(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var data=JSON.parse(r.result);if(data&&data.properties&&data.clients&&data.visits){db=data;if(!db.settings)db.settings={linkBase:DEFAULT_BASE};backupInfo();save();render();showBackupAlert();alert('Backup ripristinato.')}else alert('File di backup non valido.')}catch(e){alert('File di backup non valido.')}};r.readAsText(f)}
 /* ---------- LINK / WHATSAPP ---------- */
 function b64url(str){var bytes=new TextEncoder().encode(str);var bin='';bytes.forEach(function(b){bin+=String.fromCharCode(b)});return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function personalLink(v){
@@ -540,7 +581,7 @@ computeHash(v).then(function(hash){var doc=buildPDF(v,hash);var blob=doc.output(
 var file=new File([blob],pdfFilename(v),{type:'application/pdf'});
 if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'Scheda visita certificata '+v.code}).catch(function(){})}
 else doc.save(pdfFilename(v))})}
-render();
+render();showBackupAlert();
 </script>
 </body>
 </html>
