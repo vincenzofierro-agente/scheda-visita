@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pubblicazioni VF</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pubblicazioni">
+<meta name="theme-color" content="#0b2f57">
+<link rel="apple-touch-icon" href="icona-pubblicazioni.png">
+<link rel="icon" href="icona-pubblicazioni.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f6;--surface:#fff;--text:#14202e;--dim:#5b6b7d;--border:#d7dee8;--blue:#0054A4;--red:#E11B22;--navy:#0b2f57;--green:#059669;--amber:#b45309;--amberbg:rgba(217,119,6,.1)}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--surface:#16202f;--text:#eef3f9;--dim:#9fb0c3;--border:#2a3a4f;--blue:#3d8fd1;--amberbg:rgba(217,119,6,.18)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Archivo,'Segoe UI',system-ui,sans-serif;font-size:15px}
+.wrap{max-width:768px;margin:0 auto;padding:16px 16px 110px}
+.header{border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.12);margin-bottom:14px}
+.header-row{display:flex}.header-left{background:#0054A4;color:#fff;font-weight:900;font-size:24px;padding:14px 16px}.header-left span{color:#ff5a5f}
+.header-right{flex:1;background:var(--navy);color:#fff;padding:10px 14px}.header-right b{font-size:18px}.header-right div{font-size:14px;opacity:.8}
+.header-bar{height:6px;background:var(--red)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+h2{font-size:18px;font-weight:900;margin:4px 0 10px}h3{margin:0 0 6px;font-size:16px}
+.dim{color:var(--dim);font-size:14px}.small{font-size:13px}
+.pill{display:inline-block;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pill.blue{background:var(--blue)}.pill.red{background:var(--red)}.pill.green{background:var(--green)}.pill.amber{background:#d97706}.pill.navy{background:var(--navy)}
+.next{border:2px solid var(--red)}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+details.card{padding:0}details.card>summary{list-style:none;cursor:pointer;padding:16px}details.card>summary::-webkit-details-marker{display:none}
+.detail-body{padding:0 16px 16px;border-top:1px solid var(--border)}
+pre.testo{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:12px;font-family:inherit;font-size:15px;line-height:1.45}
+table{width:100%;border-collapse:collapse;font-size:14px}th{background:var(--blue);color:#fff;text-align:left;padding:8px}td{padding:8px;border-bottom:1px solid var(--border);vertical-align:top}
+td.num,th.num{text-align:center;white-space:nowrap}
+a.linkbtn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:12px;border-radius:8px;padding:3px 10px;margin-left:6px}
+.counters{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
+.counter{background:var(--surface);border:1px solid var(--border);border-radius:12px;text-align:center;padding:12px 4px}
+.counter b{display:block;font-size:24px;font-weight:900;color:var(--blue)}.counter span{font-size:11px;color:var(--dim);font-weight:700}
+.alert{border:2px solid #d97706;background:var(--amberbg);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.note-green{border:2px solid var(--green);background:rgba(5,150,105,.06);border-radius:14px;padding:14px 16px;margin-bottom:12px;font-weight:600}
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:10}
+.tabbar button{flex:1;background:none;border:0;color:var(--dim);font-family:inherit;font-size:12px;font-weight:700;padding:10px 2px 8px;cursor:pointer}
+.tabbar button .ico{display:block;font-size:20px;line-height:1.1}.tabbar button.active{color:var(--blue)}
+.section{display:none}.section.active{display:block}
+ul.gruppi{margin:8px 0;padding-left:18px;line-height:1.6}
+.footer{text-align:center;color:var(--dim);font-size:13px;margin-top:18px}
+@media(max-width:560px){.counters{grid-template-columns:repeat(3,1fr)}table{font-size:13px}th,td{padding:6px 4px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header"><div class="header-row"><div class="header-left">RE<span>/</span>MAX</div><div class="header-right"><b>Agente Vincenzo Fierro</b><div>Pubblicazioni gruppi Facebook</div></div></div><div class="header-bar"></div></div>
+  <p class="dim" style="margin:0 0 12px">Ultimo aggiornamento: <b>12 dicembre 2026, ore 21:00</b>. Calendario e report si aggiornano la sera dopo il report delle 21:00.</p>
+  <div class="note-green">Questa app serve per consultare e controllare calendario, report e contatori dalla Home. Le pubblicazioni restano gestite da Arthur: bozza e conferma in chat, poi carte di approvazione di sistema una per gruppo.</div>
+
+  <section id="sec-calendario" class="section active">
+    <h2>Calendario pubblicazioni</h2>
+    <p class="dim">Gruppi: lunedì, martedì, giovedì e sabato alle 12:00 (fine entro le 13:00), 19 gruppi per sessione, pause di 2 minuti tra i lotti. Napoli solo 1 volta al mese. Profilo personale: 1 post ogni 5 giorni alle 12:00. Tocca una pubblicazione per testo esatto, contenuto e gruppi.</p>
+    <div id="calendario"></div>
+    <h2 style="margin-top:20px">Pubblicazioni già fatte</h2>
+    <div id="passate"></div>
+  </section>
+
+  <section id="sec-report" class="section">
+    <h2>Report serali</h2>
+    <div id="report"></div>
+    <h2 style="margin-top:20px">Post sulla pagina personale</h2>
+    <div class="card" id="profilo"></div>
+    <p class="dim">Reazioni, commenti e Messenger vengono letti in automatico alle 21:00. Contatti privati e appuntamenti li comunica Vincenzo in chat e vengono aggiunti al report.</p>
+  </section>
+
+  <section id="sec-contatori" class="section">
+    <h2>Contatori</h2>
+    <div class="counters" id="totali"></div>
+    <div class="alert"><b>Da rispondere:</b> 1 commento nuovo sul post Via Pigna V1 del 10 dicembre nel gruppo Licola-Monteruscello-Quarto-Pozzuoli. Autore e testo non leggibili in automatico: <a href="https://facebook.com/groups/112424729430245/permalink/2041234029882629/" target="_blank" rel="noopener">apri il post</a> per leggerlo e rispondere.</div>
+    <h2>Per singola pubblicazione</h2>
+    <div id="perpub"></div>
+  </section>
+
+  <section id="sec-gruppi" class="section">
+    <h2>Gruppi (20)</h2>
+    <p class="dim">Sessione ordinaria: 19 gruppi. <b>Napoli affitto, vendo, compro case</b> ha regola “1 pubblicazione al mese”: 10 dicembre Via Pigna V1 (fatto), 5 gennaio Via di Vittorio V2, 1 febbraio Via Pigna V3, con ciclo versioni proprio.</p>
+    <div id="gruppi"></div>
+  </section>
+
+  <p class="footer">Autore e produttore del progetto e del prompt: Vincenzo Fierro</p>
+</div>
+
+<nav class="tabbar">
+  <button data-sec="calendario" class="active"><span class="ico">📅</span>Calendario</button>
+  <button data-sec="report"><span class="ico">📊</span>Report</button>
+  <button data-sec="contatori"><span class="ico">👍</span>Contatori</button>
+  <button data-sec="gruppi"><span class="ico">👥</span>Gruppi</button>
+</nav>
+
+<script>
+/* ============================================================
+   DATI_PUBBLICAZIONI — blocco dati aggiornabile.
+   Gli aggiornamenti serali (report 21:00) sostituiscono SOLO
+   questo blocco: totali, report, esiti sessioni.
+   ============================================================ */
+const DATI_PUBBLICAZIONI = {
+  aggiornato: "12 dicembre 2026, ore 21:00",
+  totali: {reazioni:5, commenti:1, messenger:0, contattiPrivati:1, appuntamenti:1},
+  report: {"sezioni": [{"data": "12 dicembre 2026", "titolo": "Via di Vittorio V1 (foto, 13 foto)", "totali": "Reazioni 1 - Commenti 0 - Messenger 0 - Contatti privati 0 - Appuntamenti 0", "righe": [{"gruppo": "SEI DI GIUGLIANO", "link": "https://facebook.com/groups/2780882065363710/permalink/29251322834559606/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "Mercatino Di Giugliano", "link": "https://facebook.com/groups/424389254619903/permalink/3208609979531136/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "Mercatino giugliano qualiano melito", "link": "https://facebook.com/groups/245106079215687/permalink/2980512205675047/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "Cerco/affitto/vendo Licola, Monteruscello, Quarto, Pozzuoli", "link": "https://facebook.com/groups/112424729430245/permalink/2044163132923052/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "Aversa e dintorni Vendo o Compro Casa", "link": "https://facebook.com/groups/130601740311015/permalink/29399829402961527/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "SEI DI AVERSA (ANNUNCI E PUBBLICITÀ)", "link": "https://facebook.com/groups/2261690750793486/permalink/4105177473111462/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "ANNUNCI & PUBBLICITÀ ad AVERSA / Succivo / Lusciano / Orta / Teverola", "link": "https://facebook.com/groups/154266248560562/permalink/2163529244300909/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "Cerco, Vendo, Affitto immobili caserta e provincia", "link": "https://facebook.com/groups/1218260858198290/permalink/30273848455546144/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "Annunci Caserta e provincia", "link": "https://facebook.com/groups/annuncicasertaeprovincia/permalink/27819889951042235/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "Bacheca annunci Caserta - Napoli", "link": "https://facebook.com/groups/253841094801023/permalink/3299385563579879/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "Compro e vendo casa in Campania", "link": "https://facebook.com/groups/1458194358230711/permalink/2094077121309095/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "SEI DI SANT'ANTIMO (ANNUNCI E PUBBLICITÀ)", "link": "https://facebook.com/groups/660118291476697/permalink/2395625134592662/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "SEI DI TRENTOLA DUCENTA (ANNUNCI E PUBBLICITÀ)", "link": "https://facebook.com/groups/210484770539453/permalink/1721683326086249/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "SEI DI ARZANO (ANNUNCI E PUBBLICITÀ)", "link": "https://facebook.com/groups/248315876644867/permalink/1701675627975544/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "Aversa Annunci Gratuiti compra e vendi", "link": "https://facebook.com/groups/392185468515795/permalink/1790769431990718/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "SEI DI MARCIANISE (ANNUNCI E PUBBLICITÀ)", "link": "https://facebook.com/groups/600161077238631/permalink/2224558398132216/", "valori": ["1", "0", "0", "0", "0"]}, {"gruppo": "Marcianise Annunci Online", "link": "https://facebook.com/groups/733946826712474/permalink/29316486004698508/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "MARCIANISE MERCATO E ANNUNCI", "link": "https://facebook.com/groups/1508887132656449/permalink/4834797010065428/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "Annunci ad Aversa", "link": "https://facebook.com/groups/1815893945776646/permalink/2064137647618940/", "valori": ["0", "0", "0", "0", "0"]}], "note": ["Nota 12 dic 2026: i 3 post inizialmente in attesa admin (Licola-Monteruscello-Quarto-Pozzuoli, Aversa e dintorni, ANNUNCI & PUBBLICITÀ ad AVERSA) risultano pubblicati al controllo delle 21:00; 19 gruppi pubblicati, Napoli escluso (mensile). 1 reazione (Like) in SEI DI MARCIANISE, 0 commenti, nessun nuovo contatto Messenger."]}, {"data": "10 dicembre 2026", "titolo": "Via Pigna V1 (foto, 12 foto)", "totali": "Reazioni 1 - Commenti 1 - Messenger 0 - Contatti privati 1 - Appuntamenti 1", "righe": [{"gruppo": "SEI DI GIUGLIANO", "link": "https://facebook.com/groups/2780882065363710/permalink/29223877573970799/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "Mercatino Di Giugliano", "link": "https://facebook.com/groups/424389254619903/permalink/3205480246510776/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "Mercatino giugliano qualiano melito", "link": "https://facebook.com/groups/245106079215687/permalink/2977642745961993/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "Cerco/affitto/vendo Licola, Monteruscello, Quarto, Pozzuoli", "link": "https://facebook.com/groups/112424729430245/permalink/2041234029882629/", "valori": ["0", "1", "0", "0", "0"]}, {"gruppo": "Aversa e dintorni Vendo o Compro Casa", "link": "https://facebook.com/groups/130601740311015/pending_posts/29372207132390421/", "valori": ["In attesa admin", "In attesa admin", "In attesa admin", "0", "0"]}, {"gruppo": "SEI DI AVERSA (ANNUNCI E PUBBLICITÀ)", "link": "https://facebook.com/groups/2261690750793486/permalink/4102374256725117/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "ANNUNCI & PUBBLICITÀ ad AVERSA / Succivo / Lusciano / Orta / Teverola", "link": "https://facebook.com/groups/154266248560562/permalink/2160866574567176/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "Napoli affitto, vendo, compro case", "link": "https://facebook.com/groups/1299278650173877/permalink/28650908114584228/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "Cerco, Vendo, Affitto immobili caserta e provincia", "link": "https://facebook.com/groups/1218260858198290/permalink/30246587211605602/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "Annunci Caserta e provincia", "link": "https://facebook.com/groups/annuncicasertaeprovincia/permalink/27794089450288952/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "Bacheca annunci Caserta - Napoli", "link": "https://facebook.com/groups/253841094801023/permalink/3296460847205684/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "Compro e vendo casa in Campania", "link": "https://facebook.com/groups/1458194358230711/permalink/2091707504879390/", "valori": ["0", "0", "0", "1", "1"]}, {"gruppo": "SEI DI SANT'ANTIMO (ANNUNCI E PUBBLICITÀ)", "link": "https://facebook.com/groups/660118291476697/permalink/2393124551509387/", "valori": ["1", "0", "0", "0", "0"]}, {"gruppo": "SEI DI TRENTOLA DUCENTA (ANNUNCI E PUBBLICITÀ)", "link": "https://facebook.com/groups/210484770539453/permalink/1719133249674590/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "SEI DI ARZANO (ANNUNCI E PUBBLICITÀ)", "link": "https://facebook.com/groups/248315876644867/permalink/1699135378229569/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "Aversa Annunci Gratuiti compra e vendi", "link": "https://facebook.com/groups/392185468515795/permalink/1788382372229424/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "SEI DI MARCIANISE (ANNUNCI E PUBBLICITÀ)", "link": "https://facebook.com/groups/600161077238631/permalink/2222098151711574/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "Marcianise Annunci Online", "link": "https://facebook.com/groups/733946826712474/permalink/29289928247354284/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "MARCIANISE MERCATO E ANNUNCI", "link": "https://facebook.com/groups/1508887132656449/permalink/4831939560351173/", "valori": ["0", "0", "0", "0", "0"]}, {"gruppo": "Annunci ad Aversa", "link": "https://facebook.com/groups/1815893945776646/permalink/2061802487852456/", "valori": ["0", "0", "0", "0", "0"]}], "note": ["Contatto privato del 10 dic 2026 (Compro e vendo casa in Campania, Via Pigna V1): contatto WhatsApp, ha inviato lo screen del post, Vincenzo ha risposto e ha fissato l'appuntamento.", "Nota 12 dic 2026: 1 commento sul post nel gruppo Cerco/affitto/vendo Licola, Monteruscello, Quarto, Pozzuoli; autore e testo non leggibili in automatico, da verificare aprendo il link del post. Il post in Aversa e dintorni Vendo o Compro Casa risulta ancora in attesa admin."]}], "profilo": [{"data": "18 nov 2026", "immobile": "Via Pigna", "link": "https://facebook.com/100068667616683/posts/pfbid02eBFk6vTRv1BqaxSgmtGoqFBhdXUniYL7BsU4r9M5T3SrmrtxmGCC8tTQa5uKoZJ6l/", "valori": ["2", "0", "0", "0", "0"]}, {"data": "3 dic 2026", "immobile": "Via di Vittorio", "link": "https://facebook.com/100068667616683/posts/pfbid0Wj7TFRWVdQxcnNGLT64cRiwA5S1TDXyVnUzDf9eymafc2D8FYqJTLJcZDT9iw9L3l/", "valori": ["1", "0", "0", "0", "0"]}]},
+  testi: {
+    "Via Pigna": {
+      V1:{titolo:"Ristrutturato, pronto",contenuto:"Foto (12 foto)",testo:"📣 SI PROPONE IN VENDITA 📣\n📍 GIUGLIANO, VIA PIGNA\nBilocale TOTALMENTE RISTRUTTURATO, pronto da abitare\n🏠 2 VANI+ACC, 60 mq interni + 6 mq esterni, esposizione libera e luminosa.\nBOX AUTO DA 25 MQ COMPRESO NEL PREZZO,\npossibilità acquisto secondo box.\n💶 €149.000\nPer info ed appuntamenti scrivi nei commenti oppure contattami in privato\nMUTUO: consulenza gratuita"},
+      V2:{titolo:"Box e praticità",contenuto:"Foto (12 foto)",testo:"📣 SI PROPONE IN VENDITA 📣\n📍 GIUGLIANO, VIA PIGNA\nBilocale ristrutturato con BOX AUTO DA 25 MQ COMPRESO NEL PREZZO\n🏠 2 VANI+ACC, 60 mq interni + 6 mq esterni, esposizione libera e luminosa.\nBOX AUTO DA 25 MQ COMPRESO NEL PREZZO,\npossibilità acquisto secondo box.\n💶 €149.000\nPer info ed appuntamenti scrivi nei commenti oppure contattami in privato\nMUTUO: consulenza gratuita"},
+      V3:{titolo:"Luminoso e zona",contenuto:"Foto (12 foto)",testo:"📣 SI PROPONE IN VENDITA 📣\n📍 GIUGLIANO, VIA PIGNA\nBilocale luminoso con balcone, TOTALMENTE RISTRUTTURATO\n🏠 2 VANI+ACC, 60 mq interni + 6 mq esterni, esposizione libera e luminosa.\nBOX AUTO DA 25 MQ COMPRESO NEL PREZZO,\npossibilità acquisto secondo box.\n💶 €149.000\nPer info ed appuntamenti scrivi nei commenti oppure contattami in privato\nMUTUO: consulenza gratuita"},
+      V4:{titolo:"Video tour",contenuto:"Video (reel)",testo:"🎥 VIDEO TOUR\n📍 GIUGLIANO, VIA PIGNA\nBilocale ristrutturato in video, TOTALMENTE RISTRUTTURATO\n🏠 2 VANI+ACC, 60 mq interni + 6 mq esterni, esposizione libera e luminosa.\nBOX AUTO DA 25 MQ COMPRESO NEL PREZZO,\npossibilità acquisto secondo box.\n💶 €149.000\nPer info ed appuntamenti scrivi nei commenti oppure contattami in privato\nMUTUO: consulenza gratuita"}
+    },
+    "Via di Vittorio": {
+      V1:{titolo:"Terrazzo",contenuto:"Foto (13 foto)",testo:"📣 SI PROPONE IN VENDITA 📣\n📍 GIUGLIANO, VIA G. di VITTORIO\nMansarda con AMPIO TERRAZZO A LIVELLO\n🏠 4 VANI+2 ACC (LOCATA), 85 mq interni e 80 mq esterni, esposizione libera e luminosa.\nCONTRATTO 4+4 IN CORSO,\nTRACCIABILITA' DI TUTTI I PIGIONI PAGATI.\n💶 €180.000\nPer info ed appuntamenti scrivi nei commenti oppure contattami in privato\nMUTUO: consulenza gratuita"},
+      V2:{titolo:"Investimento, locata",contenuto:"Foto (13 foto)",testo:"📣 SI PROPONE IN VENDITA 📣\n📍 GIUGLIANO, VIA G. di VITTORIO\nMansarda LOCATA, ideale come investimento\n🏠 4 VANI+2 ACC, 85 mq interni e 80 mq esterni, AMPIO TERRAZZO A LIVELLO.\nCONTRATTO 4+4 IN CORSO,\nTRACCIABILITA' DI TUTTI I PIGIONI PAGATI.\n💶 €180.000\nPer info ed appuntamenti scrivi nei commenti oppure contattami in privato\nMUTUO: consulenza gratuita"},
+      V3:{titolo:"Mansarda abitativa",contenuto:"Foto (13 foto)",testo:"📣 SI PROPONE IN VENDITA 📣\n📍 GIUGLIANO, VIA G. di VITTORIO\nMANSARDA abitativa con travi a vista e camino\n🏠 4 VANI+2 ACC (LOCATA), 85 mq interni e 80 mq esterni, AMPIO TERRAZZO A LIVELLO.\nESPOSIZIONE LIBERA E LUMINOSA.\nCONTRATTO 4+4 IN CORSO.\n💶 €180.000\nPer info ed appuntamenti scrivi nei commenti oppure contattami in privato\nMUTUO: consulenza gratuita"},
+      V4:{titolo:"Video tour",contenuto:"Video (reel)",testo:"🎥 VIDEO TOUR\n📍 GIUGLIANO, VIA G. di VITTORIO\nMansarda in video, con AMPIO TERRAZZO A LIVELLO\n🏠 4 VANI+2 ACC (LOCATA), 85 mq interni e 80 mq esterni, esposizione libera e luminosa.\nCONTRATTO 4+4 IN CORSO,\nTRACCIABILITA' DI TUTTI I PIGIONI PAGATI.\n💶 €180.000\nPer info ed appuntamenti scrivi nei commenti oppure contattami in privato\nMUTUO: consulenza gratuita"}
+    }
+  },
+  lotti: [
+    {nome:"Lotto A — Giugliano",gruppi:[
+      ["SEI DI GIUGLIANO IN CAMPANIA (ANNUNCI E PUBBLICITÀ)","11.000","https://facebook.com/groups/2780882065363710/"],
+      ["Mercatino Di Giugliano","33.000","https://facebook.com/groups/424389254619903/"],
+      ["Mercatino giugliano qualiano melito","17.000","https://facebook.com/groups/245106079215687/"],
+      ["Cerco/affitto/vendo case. Licola, monteruscello, quarto, Pozzuoli E Dintorni","9.000","https://facebook.com/groups/112424729430245/"]]},
+    {nome:"Lotto B — Napoli/Aversa",gruppi:[
+      ["Aversa e dintorni Vendo o Compro Casa","4.000","https://facebook.com/groups/130601740311015/"],
+      ["SEI DI AVERSA (ANNUNCI E PUBBLICITÀ)","16.000","https://facebook.com/groups/2261690750793486/"],
+      ["ANNUNCI & PUBBLICITÀ ad AVERSA / Succivo/Lusciano/Orta di Atella/Teverola","24.000","https://facebook.com/groups/154266248560562/"],
+      ["Napoli affitto, vendo, compro case — SOLO 1 volta al mese","55.000","https://facebook.com/groups/1299278650173877/"]]},
+    {nome:"Lotto C — Caserta/Campania",gruppi:[
+      ["Cerco, Vendo, Affitto immobili caserta e provincia","14.000","https://facebook.com/groups/1218260858198290/"],
+      ["Annunci Caserta e provincia","30.000","https://facebook.com/groups/278702505587684/"],
+      ["Bacheca annunci Caserta - Napoli","2.000","https://facebook.com/groups/253841094801023/"],
+      ["Compro e vendo casa in Campania","4.000","https://facebook.com/groups/1458194358230711/"]]},
+    {nome:"Lotto D — Sant'Antimo/Trentola/Arzano/Aversa",gruppi:[
+      ["SEI DI SANT'ANTIMO (ANNUNCI E PUBBLICITÀ)","17.000","https://facebook.com/groups/660118291476697/"],
+      ["SEI DI TRENTOLA DUCENTA (ANNUNCI E PUBBLICITÀ)","6.000","https://facebook.com/groups/210484770539453/"],
+      ["SEI DI ARZANO (ANNUNCI E PUBBLICITÀ)","3.000","https://facebook.com/groups/248315876644867/"],
+      ["Aversa Annunci Gratuiti compra e vendi","2.000","https://facebook.com/groups/392185468515795/"]]},
+    {nome:"Lotto E — Marcianise/Aversa",gruppi:[
+      ["SEI DI MARCIANISE (ANNUNCI E PUBBLICITÀ)","5.000","https://facebook.com/groups/600161077238631/"],
+      ["Marcianise Annunci Online","9.000","https://facebook.com/groups/733946826712474/"],
+      ["MARCIANISE MERCATO E ANNUNCI","14.000","https://facebook.com/groups/1508887132656449/"],
+      ["Annunci ad Aversa","~1.000","https://facebook.com/groups/1815893945776646/"]]}
+  ],
+  passate: [
+    {data:"2026-12-10",etichetta:"giovedì 10 dicembre 2026",tipo:"Gruppi",immobile:"Via Pigna",versione:"V1",esito:"20 gruppi (con Napoli): 19 pubblicati, 1 in attesa admin (Aversa e dintorni). 1 Like SEI DI SANT'ANTIMO, 1 commento Licola da verificare, contatto privato WhatsApp + appuntamento da Compro e vendo casa in Campania."},
+    {data:"2026-12-12",etichetta:"sabato 12 dicembre 2026",tipo:"Gruppi",immobile:"Via di Vittorio",versione:"V1",esito:"19 gruppi tutti pubblicati (Napoli escluso, mensile), inclusi i 3 inizialmente in attesa admin poi approvati. 1 Like SEI DI MARCIANISE."}
+  ],
+  napoli: {"2027-01-05":"Via di Vittorio V2","2027-02-01":"Via Pigna V3"}
+};
+/* ============ fine blocco dati aggiornabile ============ */
+
+const D = DATI_PUBBLICAZIONI;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const GIORNI=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+function fmtData(d){return GIORNI[d.getDay()]+' '+d.getDate()+' '+MESI[d.getMonth()]+' '+d.getFullYear();}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+
+/* Calendario generato dalle regole: gruppi lun/mar/gio/sab alternando
+   immobili (partenza Via Pigna 10 dic 2026), versioni V1-V4 in ciclo
+   per immobile; profilo ogni 5 giorni dal 13 dic 2026 (Via di Vittorio). */
+function generaCalendario(){
+  const voci=[]; const conteggio={"Via Pigna":0,"Via di Vittorio":0};
+  let turno=0; const d=new Date(2026,11,10);
+  const fine=new Date(); fine.setDate(fine.getDate()+75);
+  while(d<=fine){
+    if([1,2,4,6].includes(d.getDay())){
+      const immobile = turno%2===0 ? "Via Pigna" : "Via di Vittorio";
+      conteggio[immobile]++;
+      const versione='V'+(((conteggio[immobile]-1)%4)+1);
+      voci.push({data:new Date(d),tipo:'Gruppi',immobile,versione,napoli:D.napoli[iso(d)]||null});
+      turno++;
+    }
+    d.setDate(d.getDate()+1);
+  }
+  const cp={"Via Pigna":0,"Via di Vittorio":0}; let tp=0;
+  const p=new Date(2026,11,13);
+  while(p<=fine){
+    const immobile = tp%2===0 ? "Via di Vittorio" : "Via Pigna";
+    cp[immobile]++;
+    voci.push({data:new Date(p),tipo:'Profilo personale',immobile,versione:'V'+(((cp[immobile]-1)%4)+1),napoli:null});
+    tp++; p.setDate(p.getDate()+5);
+  }
+  return voci.sort((a,b)=>a.data-b.data);
+}
+function gruppiSessione(v){
+  const lista=[];
+  D.lotti.forEach(l=>l.gruppi.forEach(g=>{
+    const isNapoli=g[0].startsWith('Napoli affitto');
+    if(isNapoli && !v.napoli) return;
+    lista.push({lotto:l.nome,nome:g[0],link:g[2],napoli:isNapoli});
+  }));
+  return lista;
+}
+function schedaCalendario(v, prossima){
+  const t=D.testi[v.immobile][v.versione];
+  const gruppi = v.tipo==='Gruppi' ? gruppiSessione(v) : [];
+  const gruppiHtml = v.tipo==='Gruppi'
+    ? '<h3>Gruppi di questa sessione ('+gruppi.length+')</h3><ul class="gruppi">'+gruppi.map(g=>'<li>'+esc(g.nome.replace(' — SOLO 1 volta al mese',''))+(g.napoli?' <span class="pill amber">Napoli mensile: '+esc(v.napoli)+'</span>':'')+' <span class="dim small">('+esc(g.lotto)+')</span><a class="linkbtn" target="_blank" rel="noopener" href="'+g.link+'">link</a></li>').join('')+'</ul><p class="dim">Pubblicazione in 5 lotti con pause di 2 minuti tra un lotto e l\'altro, fine entro le 13:00. Carte di approvazione di sistema: una per gruppo.</p>'
+    : '<p class="dim">Post sul profilo personale di Vincenzo, una sola pubblicazione.</p>';
+  return '<details class="card'+(prossima?' next':'')+'"'+(prossima?' open':'')+'><summary><div class="row"><div><h3>'+esc(fmtData(v.data))+' · ore 12:00</h3><div>'+esc(v.immobile)+' · '+v.versione+' — '+esc(t.titolo)+'</div><div class="dim">'+esc(t.contenuto)+(v.tipo==='Gruppi'?' · '+gruppi.length+' gruppi':'')+'</div></div><span class="pill '+(v.tipo==='Gruppi'?'blue':'navy')+'">'+esc(v.tipo)+'</span></div>'+(prossima?'<div style="margin-top:8px"><span class="pill red">Prossima pubblicazione</span></div>':'')+'</summary>'
+    +'<div class="detail-body"><h3 style="margin-top:12px">Testo esatto '+v.versione+'</h3><pre class="testo">'+esc(t.testo)+'</pre>'+gruppiHtml+'</div></details>';
+}
+const oggi=new Date(); oggi.setHours(0,0,0,0);
+const prossime=generaCalendario().filter(v=>v.data>=oggi);
+document.getElementById('calendario').innerHTML = prossime.map((v,i)=>schedaCalendario(v,i===0)).join('');
+document.getElementById('passate').innerHTML = D.passate.slice().reverse().map(p=>{
+  const t=D.testi[p.immobile][p.versione];
+  return '<details class="card"><summary><div class="row"><div><h3>'+esc(p.etichetta)+'</h3><div>'+esc(p.immobile)+' · '+p.versione+' — '+esc(t.titolo)+'</div><div class="dim">'+esc(t.contenuto)+'</div></div><span class="pill green">Fatta</span></div></summary><div class="detail-body"><p>'+esc(p.esito)+'</p><h3>Testo '+p.versione+'</h3><pre class="testo">'+esc(t.testo)+'</pre></div></details>';
+}).join('');
+
+/* Report */
+function tabellaReport(righe){
+  return '<div style="overflow-x:auto"><table><thead><tr><th>Gruppo</th><th class="num">Reaz.</th><th class="num">Comm.</th><th class="num">Mess.</th><th class="num">Cont. priv.</th><th class="num">Appunt.</th></tr></thead><tbody>'
+    + righe.map(r=>'<tr><td>'+esc(r.gruppo)+'<a class="linkbtn" target="_blank" rel="noopener" href="'+r.link+'">link</a></td>'+r.valori.map(v=>'<td class="num">'+esc(v)+'</td>').join('')+'</tr>').join('')
+    + '</tbody></table></div>';
+}
+document.getElementById('report').innerHTML = D.report.sezioni.map((s,i)=>
+  '<details class="card"'+(i===0?' open':'')+'><summary><h3>Report serale — '+esc(s.data)+'</h3><div>'+esc(s.titolo)+'</div><div class="dim">Totali del giorno: '+esc(s.totali)+'</div></summary><div class="detail-body" style="padding-top:12px">'
+  + tabellaReport(s.righe)
+  + s.note.map(n=>'<p class="dim">'+esc(n)+'</p>').join('')
+  + '</div></details>').join('');
+document.getElementById('profilo').innerHTML =
+  '<div style="overflow-x:auto"><table><thead><tr><th>Data</th><th>Immobile</th><th class="num">Reaz.</th><th class="num">Comm.</th><th class="num">Mess.</th><th class="num">Cont. priv.</th><th class="num">Appunt.</th></tr></thead><tbody>'
+  + D.report.profilo.map(r=>'<tr><td>'+esc(r.data)+'</td><td>'+esc(r.immobile)+'<a class="linkbtn" target="_blank" rel="noopener" href="'+r.link+'">link</a></td>'+r.valori.map(v=>'<td class="num">'+esc(v)+'</td>').join('')+'</tr>').join('')
+  + '</tbody></table></div>';
+
+/* Contatori */
+const tot=D.totali;
+document.getElementById('totali').innerHTML =
+  [['Reazioni',tot.reazioni],['Commenti',tot.commenti],['Messenger',tot.messenger],['Contatti privati',tot.contattiPrivati],['Appuntamenti',tot.appuntamenti]]
+  .map(x=>'<div class="counter"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');
+document.getElementById('perpub').innerHTML =
+  D.report.sezioni.map(s=>'<div class="card"><div class="row"><div><h3>'+esc(s.data)+' — '+esc(s.titolo)+'</h3><div class="dim">Gruppi Facebook · '+s.righe.length+' post</div></div></div><p style="margin:8px 0 0">'+esc(s.totali)+'</p></div>').join('')
+  + D.report.profilo.map(r=>'<div class="card"><h3>'+esc(r.data)+' — '+esc(r.immobile)+' (profilo personale)</h3><p style="margin:8px 0 0">Reazioni '+esc(r.valori[0])+' · Commenti '+esc(r.valori[1])+' · Messenger '+esc(r.valori[2])+' · Contatti privati '+esc(r.valori[3])+' · Appuntamenti '+esc(r.valori[4])+'<a class="linkbtn" target="_blank" rel="noopener" href="'+r.link+'">link</a></p></div>').join('');
+
+/* Gruppi */
+document.getElementById('gruppi').innerHTML = D.lotti.map(l=>
+  '<div class="card"><h3>'+esc(l.nome)+'</h3><ul class="gruppi">'
+  + l.gruppi.map(g=>'<li>'+esc(g[0])+' <span class="dim small">('+esc(g[1])+' membri)</span><a class="linkbtn" target="_blank" rel="noopener" href="'+g[2]+'">link</a></li>').join('')
+  + '</ul></div>').join('');
+
+/* Navigazione */
+document.querySelectorAll('.tabbar button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tabbar button').forEach(x=>x.classList.toggle('active',x===b));
+  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id==='sec-'+b.dataset.sec));
+  window.scrollTo(0,0);
+}));
+</script>
+</body>
+</html>
