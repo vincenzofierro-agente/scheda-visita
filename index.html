@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Scheda visita immobile — Vincenzo Fierro</title>
+    <meta name="description" content="Foglio visita immobile da leggere prima dell'appuntamento con l'agente Vincenzo Fierro, RE/MAX Advisor." />
+    <style>
+      :root {
+        --red: #d8232a;
+        --blue: #0054a4;
+        --navy: #0b2a4a;
+        --ink: #14181d;
+        --muted: #5a6470;
+        --page-bg: #dfe6ee;
+        --sheet: #ffffff;
+        --soft: #eef3f9;
+        --line: #d5dde6;
+        --row-alt: #f4f7fb;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --page-bg: #08131f;
+          --sheet: #fdfdfe;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        background: var(--page-bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        padding: 20px 14px calc(28px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .wrap { max-width: 760px; margin: 0 auto; }
+
+      /* ---------- Foglio ---------- */
+      .sheet {
+        background: var(--sheet);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 18px 44px rgba(8, 25, 47, .28), 0 2px 8px rgba(8, 25, 47, .18);
+      }
+      .brandbar { display: flex; height: 8px; }
+      .brandbar .r { flex: 1; background: var(--red); }
+      .brandbar .w { flex: 1; background: #fff; }
+      .brandbar .b { flex: 1; background: var(--blue); }
+
+      .head {
+        display: flex; align-items: flex-end; justify-content: space-between;
+        gap: 16px; flex-wrap: wrap;
+        padding: 22px 30px 16px;
+      }
+      .wordmark {
+        font-size: 34px; font-weight: 800; font-style: italic;
+        letter-spacing: .5px; line-height: 1; color: var(--navy);
+        white-space: nowrap;
+      }
+      .wordmark .slash { color: var(--red); }
+      .agent { text-align: right; }
+      .agent .role {
+        font-size: 11px; font-weight: 700; letter-spacing: 2.2px;
+        text-transform: uppercase; color: var(--red);
+      }
+      .agent .name { font-size: 19px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+      .agent .agency { font-size: 12.5px; color: var(--muted); margin-top: 1px; }
+
+      .titleband {
+        background: var(--navy);
+        color: #fff;
+        padding: 14px 30px;
+        display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      }
+      .titleband h1 {
+        margin: 0; font-size: 21px; font-weight: 700; letter-spacing: .3px;
+      }
+      .titleband .when { font-size: 13.5px; color: #bcd2ea; white-space: nowrap; }
+      .titleband .when strong { color: #fff; font-weight: 700; }
+
+      .body { padding: 24px 30px 30px; }
+      .client {
+        background: var(--soft);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 16px 18px;
+        font-size: 16.5px; line-height: 1.55;
+      }
+      .client .who { font-size: 19px; font-weight: 700; }
+      .client .phone { color: var(--navy); font-weight: 600; white-space: nowrap; }
+
+      .attesto {
+        text-align: center;
+        font-size: 17px; font-weight: 800; letter-spacing: 4px;
+        color: var(--navy);
+        margin: 26px 0 12px;
+      }
+      p.legal {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 16px; line-height: 1.65;
+        text-align: justify; hyphens: auto;
+        margin: 0 0 14px;
+      }
+      p.legal strong { font-family: inherit; }
+      .fill { font-weight: 700; color: var(--navy); }
+      .blank {
+        display: inline-block; min-width: 110px;
+        border-bottom: 1.5px dotted #9db2c7; color: transparent;
+        user-select: none;
+      }
+
+      table.immobili {
+        width: 100%; border-collapse: collapse; table-layout: fixed;
+        margin: 18px 0 20px; font-size: 15px;
+      }
+      table.immobili caption {
+        text-align: left; font-size: 12px; font-weight: 700;
+        letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted);
+        padding-bottom: 8px;
+      }
+      table.immobili th {
+        background: var(--blue); color: #fff; text-align: left;
+        font-size: 12.5px; letter-spacing: 1px; text-transform: uppercase;
+        padding: 10px 12px;
+      }
+      table.immobili th:first-child { border-radius: 8px 0 0 0; }
+      table.immobili th:last-child { border-radius: 0 8px 0 0; text-align: right; }
+      table.immobili td {
+        padding: 12px; vertical-align: top; line-height: 1.4;
+        border-bottom: 1px solid var(--line); overflow-wrap: break-word;
+      }
+      table.immobili tbody tr:nth-child(even) td { background: var(--row-alt); }
+      table.immobili td.prezzo {
+        text-align: right; font-weight: 700; color: var(--navy); white-space: nowrap;
+      }
+      col.c-comune { width: 27%; }
+      col.c-indirizzo { width: 45%; }
+      col.c-prezzo { width: 28%; }
+
+      .clauses { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 4px; }
+      .clauses p.legal { font-size: 15px; }
+      .clauses .lead { font-weight: 700; color: var(--navy); }
+
+      .signoff {
+        display: flex; justify-content: space-between; align-items: flex-end;
+        gap: 24px; flex-wrap: wrap; margin-top: 30px;
+      }
+      .place-date { font-size: 15.5px; line-height: 1.5; }
+      .place-date .lbl {
+        display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.8px;
+        text-transform: uppercase; color: var(--muted); margin-bottom: 3px;
+      }
+      .firma { min-width: 230px; flex: 0 1 280px; }
+      .firma .lbl {
+        font-size: 11px; font-weight: 700; letter-spacing: 2.4px;
+        text-transform: uppercase; color: var(--muted);
+      }
+      .firma .line {
+        border-bottom: 2px solid var(--ink);
+        height: 44px; margin-top: 4px;
+      }
+      .firma .note { font-size: 13px; color: var(--muted); margin-top: 7px; line-height: 1.45; }
+      .firma .note strong { color: var(--red); }
+
+      /* ---------- Pagina neutra (link senza dati) ---------- */
+      .neutral {
+        background: var(--sheet); border-radius: 14px; overflow: hidden;
+        box-shadow: 0 18px 44px rgba(8, 25, 47, .28), 0 2px 8px rgba(8, 25, 47, .18);
+        text-align: center;
+      }
+      .neutral .inner { padding: 34px 30px 38px; }
+      .neutral .wordmark { font-size: 30px; }
+      .neutral h1 { font-size: 20px; color: var(--navy); margin: 20px 0 10px; }
+      .neutral p { font-size: 15.5px; line-height: 1.6; color: var(--muted); margin: 0 auto; max-width: 420px; }
+
+      [hidden] { display: none !important; }
+
+      @media (max-width: 560px) {
+        body { padding: 12px 10px calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .head { padding: 18px 20px 13px; }
+        .wordmark { font-size: 29px; }
+        .agent .name { font-size: 17px; }
+        .titleband { padding: 12px 20px; }
+        .titleband h1 { font-size: 19px; }
+        .body { padding: 20px 20px 24px; }
+        .client { font-size: 15.5px; padding: 14px 15px; }
+        .client .who { font-size: 17.5px; }
+        p.legal { font-size: 15.5px; }
+        table.immobili { font-size: 14px; }
+        table.immobili td, table.immobili th { padding: 10px 9px; }
+        .firma { flex: 1 1 100%; }
+      }
+
+      @media print {
+        body { background: #fff; padding: 0; }
+        .sheet, .neutral { box-shadow: none; border-radius: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <!-- Foglio visita compilato: mostrato solo se il link contiene dati validi -->
+      <article class="sheet" id="sheet" hidden aria-label="Scheda visita immobile">
+        <div class="brandbar" aria-hidden="true"><span class="r"></span><span class="w"></span><span class="b"></span></div>
+
+        <header class="head">
+          <div class="wordmark">RE<span class="slash">/</span>MAX</div>
+          <div class="agent">
+            <div class="role">Agente</div>
+            <div class="name">Vincenzo Fierro</div>
+            <div class="agency">Advisor srl · Via Stendhal, 9 · Napoli</div>
+          </div>
+        </header>
+
+        <div class="titleband">
+          <h1>Scheda visita immobile</h1>
+          <div class="when" id="when" hidden>Visita del <strong id="when-date"></strong></div>
+        </div>
+
+        <div class="body">
+          <section class="client" aria-label="Cliente">
+            Io sottoscritto/a <span class="who" id="f-nome"></span><br />
+            cellulare: <span class="phone" id="f-cellulare"></span>
+          </section>
+
+          <h2 class="attesto">ATTESTO</h2>
+
+          <p class="legal">
+            che in data <span class="fill" id="f-data"></span>, accompagnato/a dall’agente
+            <strong>Vincenzo Fierro</strong>, operante per conto dell’agenzia
+            <strong>Advisor srl</strong> con sede in Via Stendhal, 9, Napoli (NA) –
+            Tel. 08119370940 – Partita IVA 07994071210, ho visitato gli immobili di
+            seguito elencati e che nel caso di acquisto, affitto o locazione, di uno o
+            più degli immobili portati, riconosco l’Agenzia suddetta quale unica avente
+            diritto alla mediazione.
+          </p>
+
+          <table class="immobili">
+            <caption>Immobili visitati</caption>
+            <colgroup>
+              <col class="c-comune" /><col class="c-indirizzo" /><col class="c-prezzo" />
+            </colgroup>
+            <thead>
+              <tr><th scope="col">Comune</th><th scope="col">Indirizzo</th><th scope="col">Prezzo</th></tr>
+            </thead>
+            <tbody id="f-immobili"></tbody>
+          </table>
+
+          <div class="clauses">
+            <p class="legal">
+              <span class="lead">Servizio gratuito.</span>
+              Questo servizio è gratuito e non comporta alcun pagamento. La provvigione
+              per intermediazione immobiliare verrà pattuita con l’agente in fase di
+              trattativa e riconosciuta solo ed esclusivamente in caso di esito positivo
+              della mediazione.
+            </p>
+            <p class="legal">
+              Ai sensi dell’art. 1755 c.c., l’agente immobiliare ha diritto alla
+              provvigione anche qualora, successivamente alla visita, l’affare venga
+              concluso direttamente con il venditore per effetto del suo intervento.
+            </p>
+            <p class="legal">
+              <span class="lead">Privacy.</span>
+              Il cliente dichiara di aver preso visione dell’informativa sul trattamento
+              dei dati personali resa ai sensi degli artt. 13 e 14 del Regolamento UE
+              2016/679 (GDPR), per le finalità connesse alla presente visita e
+              all’eventuale trattativa.
+            </p>
+          </div>
+
+          <div class="signoff">
+            <div class="place-date">
+              <span class="lbl">Data e luogo</span>
+              <span id="f-luogo-data"></span>
+            </div>
+            <div class="firma">
+              <span class="lbl">Firma</span>
+              <div class="line" aria-hidden="true"></div>
+              <p class="note">Consenso con passaggio <strong>QR code</strong>: alla visita, mostra a Vincenzo Fierro il QR code ricevuto insieme a questo foglio.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Pagina neutra: link senza dati validi -->
+      <section class="neutral" id="neutral" hidden aria-label="Foglio visita">
+        <div class="brandbar" aria-hidden="true"><span class="r"></span><span class="w"></span><span class="b"></span></div>
+        <div class="inner">
+          <div class="wordmark">RE<span class="slash">/</span>MAX</div>
+          <h1>Scheda visita immobile</h1>
+          <p>
+            Questo link non contiene una scheda visita da visualizzare.
+            Se lo hai ricevuto in vista di un appuntamento, contatta l’agente
+            Vincenzo Fierro per ricevere il link corretto.
+          </p>
+        </div>
+      </section>
+
+      <noscript>
+        <section class="neutral" aria-label="Foglio visita">
+          <div class="brandbar" aria-hidden="true"><span class="r"></span><span class="w"></span><span class="b"></span></div>
+          <div class="inner">
+            <div class="wordmark">RE<span class="slash">/</span>MAX</div>
+            <h1>Scheda visita immobile</h1>
+            <p>Per leggere il tuo foglio visita attiva JavaScript nel browser, oppure contatta l’agente Vincenzo Fierro.</p>
+          </div>
+        </section>
+      </noscript>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ---------------------------------------------------------------
+           Dati della scheda nel link.
+           Forma principale (generata dall'app privata dell'agente), nel
+           frammento dopo il cancelletto, così i dati arrivano alla pagina
+           anche quando la condivisione pubblica rimuove i parametri dopo
+           il punto interrogativo e il cliente non deve installare nulla:
+             #d=<base64url di JSON UTF-8>
+             { "nome": "Mario Rossi", "cellulare": "333 1234567",
+               "data": "2026-12-12", "luogo": "Giugliano in Campania",
+               "immobili": [ { "comune": "Giugliano in Campania",
+                               "indirizzo": "Via Pigna, 12",
+                               "prezzo": 149000 } ] }
+           Sono accettate anche le chiavi brevi (n, c, l, i con righe
+           [comune, indirizzo, prezzo]) e i parametri semplici
+           (#n=…&cellulare=…&data=…&l=…&c1=…&i1=…&p1=… oppure
+           #nome=…&cellulare=…&data=…&luogo=…&comune1=…&indirizzo1=…&prezzo1=…).
+           Tutte le forme valgono sia dopo il # sia nella query (?…), con
+           precedenza al frammento; sono tollerati anche i prefissi
+           #?…, #/…?…, #!… e il payload base64url nudo dopo il #.
+           --------------------------------------------------------------- */
+
+        function clean(v, max) {
+          if (v === null || v === undefined) return "";
+          return String(v).replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, max || 160);
+        }
+
+        function decodeBase64Url(s) {
+          /* Tollera base64 standard e url-safe, padding mancante e gli
+             spazi in cui URLSearchParams trasforma i "+" del base64. */
+          s = String(s).trim().replace(/\s+/g, "+")
+            .replace(/-/g, "+").replace(/_/g, "/").replace(/=+$/, "");
+          if (s.length % 4 === 1) s = s.slice(0, -1);
+          while (s.length % 4) s += "=";
+          var bin = atob(s);
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return new TextDecoder("utf-8").decode(bytes);
+        }
+
+        function tryDecodeSheetText(text) {
+          /* Il payload può essere JSON diretto oppure base64(url) di JSON,
+             eventualmente percent-encodato una volta di troppo. */
+          var candidates = [text];
+          try {
+            var decoded = decodeURIComponent(text);
+            if (decoded !== text) candidates.push(decoded);
+          } catch (e) { /* non era percent-encodato */ }
+          for (var i = 0; i < candidates.length; i++) {
+            var c = candidates[i].trim();
+            if (!c) continue;
+            try { return JSON.parse(c); } catch (e) { /* prova base64 */ }
+            try { return JSON.parse(decodeBase64Url(c)); } catch (e) { /* prossimo */ }
+          }
+          return null;
+        }
+
+        function pick(obj, keys) {
+          for (var i = 0; i < keys.length; i++) {
+            if (obj && obj[keys[i]] !== undefined && obj[keys[i]] !== null && obj[keys[i]] !== "") {
+              return obj[keys[i]];
+            }
+          }
+          return "";
+        }
+
+        function normalizeImmobili(raw) {
+          var out = [];
+          if (!Array.isArray(raw)) return out;
+          raw.slice(0, 3).forEach(function (item) {
+            var comune = "", indirizzo = "", prezzo = "";
+            if (Array.isArray(item)) {
+              comune = item[0]; indirizzo = item[1]; prezzo = item[2];
+            } else if (item && typeof item === "object") {
+              comune = pick(item, ["comune", "c", "citta", "città"]);
+              indirizzo = pick(item, ["indirizzo", "i", "via", "address"]);
+              prezzo = pick(item, ["prezzo", "p", "price", "importo"]);
+            }
+            comune = clean(comune, 80);
+            indirizzo = clean(indirizzo, 140);
+            prezzo = clean(prezzo, 40);
+            if (comune || indirizzo) out.push({ comune: comune, indirizzo: indirizzo, prezzo: prezzo });
+          });
+          return out;
+        }
+
+        function fromObject(o) {
+          if (!o || typeof o !== "object") return null;
+          /* Involucro { "d": { …scheda… } } o { "scheda": { … } } */
+          var inner = o.d || o.scheda || o.s;
+          if (inner && typeof inner === "object" && !Array.isArray(inner)) o = inner;
+          var rawImmobili = pick(o, ["immobili", "i", "immobile"]) || [];
+          if (!Array.isArray(rawImmobili)) rawImmobili = [rawImmobili];
+          return {
+            nome: clean(pick(o, ["nome", "n", "cliente", "name", "nomeCliente"]), 120),
+            cellulare: clean(pick(o, ["cellulare", "c", "telefono", "tel", "cell", "phone"]), 40),
+            data: clean(pick(o, ["data", "dataAppuntamento", "giorno", "date"]), 40),
+            luogo: clean(pick(o, ["luogo", "l", "luogoAppuntamento", "place"]), 100),
+            immobili: normalizeImmobili(rawImmobili)
+          };
+        }
+
+        /* Frammento grezzo dopo il primo #: location.hash può fermarsi a
+           un secondo # dentro i dati, l'indirizzo completo no. */
+        function rawFragment() {
+          var href = String(window.location.href || "");
+          var at = href.indexOf("#");
+          if (at >= 0) return href.slice(at + 1);
+          return String(window.location.hash || "").replace(/^#/, "");
+        }
+
+        /* Stringhe di parametri candidate, in ordine di precedenza
+           crescente: prima la query, poi il frammento (che vince, perché
+           è lì che i dati sopravvivono alla condivisione pubblica).
+           Dentro ciascuna parte sono tollerati i prefissi ?, !, / e un
+           eventuale percorso prima del "?" (es. #/foglio?d=…). */
+        function paramStrings() {
+          var out = [];
+          [String(window.location.search || "").replace(/^\?/, ""), rawFragment()]
+            .forEach(function (part) {
+              if (!part) return;
+              out.push(part.replace(/^[!?\/]+/, ""));
+              var q = part.indexOf("?");
+              if (q >= 0 && part.slice(q + 1)) out.push(part.slice(q + 1));
+            });
+          return out;
+        }
+
+        function readParams() {
+          var merged = new URLSearchParams();
+          paramStrings().forEach(function (q) {
+            if (!q || q.indexOf("=") < 0) return;
+            new URLSearchParams(q).forEach(function (v, k) { merged.set(k, v); });
+          });
+          return merged;
+        }
+
+        /* Payload nudo dopo il #: #<base64url> oppure #{json} senza chiave. */
+        function bareFragmentPayload() {
+          var frag = rawFragment().replace(/^[!?\/]+/, "").trim();
+          if (!frag || frag.indexOf("&") >= 0) return "";
+          if (frag.charAt(0) === "{" || /^%7b/i.test(frag)) return frag;
+          if (/^[A-Za-z0-9\-_+\/]+={0,2}$/.test(frag) && frag.length >= 8) return frag;
+          return "";
+        }
+
+        function parseSheet() {
+          var params = readParams();
+
+          var encoded = params.get("d") || params.get("scheda") ||
+            params.get("s") || params.get("data64") || bareFragmentPayload();
+          if (encoded) {
+            var sheet = fromObject(tryDecodeSheetText(encoded.trim()));
+            if (sheet && sheet.nome && sheet.immobili.length > 0) return sheet;
+            /* Payload illeggibile: si tenta comunque con i parametri
+               semplici, se il link li contiene. */
+          }
+
+          /* Parametri semplici, chiavi lunghe e brevi */
+          var immobili = [];
+          for (var k = 1; k <= 3; k++) {
+            immobili.push({
+              comune: params.get("comune" + k) || params.get("c" + k) || "",
+              indirizzo: params.get("indirizzo" + k) || params.get("i" + k) || "",
+              prezzo: params.get("prezzo" + k) || params.get("p" + k) || ""
+            });
+          }
+          if (!immobili[0].comune && !immobili[0].indirizzo) {
+            immobili[0] = {
+              comune: params.get("comune") || "",
+              indirizzo: params.get("indirizzo") || "",
+              prezzo: params.get("prezzo") || ""
+            };
+          }
+          return fromObject({
+            nome: params.get("nome") || params.get("cliente") || params.get("n") || "",
+            cellulare: params.get("cellulare") || params.get("telefono") ||
+              params.get("cell") || params.get("c") || "",
+            data: params.get("data") || "",
+            luogo: params.get("luogo") || params.get("l") || "",
+            immobili: immobili
+          });
+        }
+
+        function formatDate(v) {
+          var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v);
+          if (m) return m[3] + "/" + m[2] + "/" + m[1];
+          m = /^(\d{1,2})[-.](\d{1,2})[-.](\d{4})$/.exec(v);
+          if (m) return ("0" + m[1]).slice(-2) + "/" + ("0" + m[2]).slice(-2) + "/" + m[3];
+          return v;
+        }
+
+        function formatPrice(v) {
+          if (!v) return "—";
+          if (/€|euro/i.test(v)) return v;
+          var digits = v.replace(/[^\d.,]/g, "");
+          if (/^\d+$/.test(digits)) {
+            return "€ " + Number(digits).toLocaleString("it-IT");
+          }
+          if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(digits)) return "€ " + digits;
+          if (/^\d+,\d+$/.test(digits)) return "€ " + digits;
+          return "€ " + v;
+        }
+
+        function setFill(id, value) {
+          var el = document.getElementById(id);
+          el.classList.remove("blank");
+          if (value) {
+            el.textContent = value;
+          } else {
+            el.textContent = "________";
+            el.classList.add("blank");
+          }
+        }
+
+        function render() {
+          var sheet = null;
+          try { sheet = parseSheet(); } catch (e) { sheet = null; }
+
+          var valid = sheet && sheet.nome && sheet.immobili.length > 0;
+          document.getElementById("sheet").hidden = !valid;
+          document.getElementById("neutral").hidden = !!valid;
+          if (!valid) return;
+
+          document.title = "Scheda visita immobile — " + sheet.nome;
+
+          setFill("f-nome", sheet.nome);
+          setFill("f-cellulare", sheet.cellulare);
+          setFill("f-data", sheet.data ? formatDate(sheet.data) : "");
+
+          document.getElementById("when").hidden = !sheet.data;
+          if (sheet.data) {
+            document.getElementById("when-date").textContent = formatDate(sheet.data);
+          }
+
+          var tbody = document.getElementById("f-immobili");
+          tbody.textContent = "";
+          sheet.immobili.forEach(function (im) {
+            var tr = document.createElement("tr");
+            var tdComune = document.createElement("td");
+            tdComune.textContent = im.comune || "—";
+            var tdIndirizzo = document.createElement("td");
+            tdIndirizzo.textContent = im.indirizzo || "—";
+            var tdPrezzo = document.createElement("td");
+            tdPrezzo.className = "prezzo";
+            tdPrezzo.textContent = formatPrice(im.prezzo);
+            tr.appendChild(tdComune);
+            tr.appendChild(tdIndirizzo);
+            tr.appendChild(tdPrezzo);
+            tbody.appendChild(tr);
+          });
+
+          var luogoData = [sheet.luogo, sheet.data ? formatDate(sheet.data) : ""]
+            .filter(Boolean).join(", ");
+          setFill("f-luogo-data", luogoData);
+        }
+
+        render();
+        /* Se il contenitore pubblico applica il frammento dopo il
+           caricamento, la scheda compare appena i dati arrivano. */
+        window.addEventListener("hashchange", render);
+      })();
+    </script>
+  </body>
+</html>
