@@ -57,7 +57,7 @@ ul.gruppi{margin:8px 0;padding-left:18px;line-height:1.6}
 
   <section id="sec-calendario" class="section active">
     <h2>Calendario pubblicazioni</h2>
-    <p class="dim">Gruppi: da lunedì a sabato alle 12:00 (domenica pausa, 25 dicembre salta), 3 immobili in ciclo Corso Campano, Via Pigna, Via di Vittorio, 2 uscite a settimana per immobile, 19 gruppi per sessione, pause di 2 minuti tra i lotti. Napoli solo 1 volta al mese. Profilo personale: 1 post ogni 5 giorni alle 12:00, ciclo Corso Campano, Via Pigna, Via di Vittorio. Tocca una pubblicazione per testo esatto, contenuto e gruppi.</p>
+    <p class="dim">Gruppi: da lunedì a sabato alle 12:00 (domenica pausa, 25 dicembre salta), 3 immobili in ciclo Corso Campano, Via di Vittorio, Via Pigna, 2 uscite a settimana per immobile, 19 gruppi per sessione, pause di 2 minuti tra i lotti. Napoli solo 1 volta al mese. Profilo personale: 1 post ogni 5 giorni alle 12:00, ciclo Corso Campano, Via di Vittorio, Via Pigna. Tocca una pubblicazione per testo esatto, contenuto e gruppi.</p>
     <div id="calendario"></div>
     <h2 style="margin-top:20px">Pubblicazioni già fatte</h2>
     <div id="passate"></div>
@@ -170,10 +170,10 @@ const GIORNI=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì'
 function fmtData(d){return GIORNI[d.getDay()]+' '+d.getDate()+' '+MESI[d.getMonth()]+' '+d.getFullYear();}
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 
-/* Calendario dal 15 dic 2026: gruppi lun-sab (domenica pausa, 25 dic salta), ciclo Corso Campano, Via Pigna, Via di Vittorio, versioni V1 foto V2 video V3 foto V4 video che avanzano a ogni uscita; profilo ogni 5 giorni dal 18 dic stesso ciclo. */
+/* Calendario dal 15 dic 2026: gruppi lun-sab (domenica pausa, 25 dic salta), ciclo Corso Campano, Via di Vittorio, Via Pigna, versioni V1 foto V2 video V3 foto V4 video che avanzano a ogni uscita; profilo ogni 5 giorni dal 18 dic stesso ciclo. */
 function generaCalendario(){
   const voci=[];
-  const ciclo=["Corso Campano","Via Pigna","Via di Vittorio"];
+  const ciclo=["Corso Campano","Via di Vittorio","Via Pigna"];
   const offset={"Corso Campano":0,"Via Pigna":2,"Via di Vittorio":1};
   const conteggio={"Corso Campano":0,"Via Pigna":0,"Via di Vittorio":0};
   let turno=0; const d=new Date(2026,11,15);
