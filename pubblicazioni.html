@@ -53,11 +53,11 @@ ul.gruppi{margin:8px 0;padding-left:18px;line-height:1.6}
 <div class="wrap">
   <div class="header"><div class="header-row"><div class="header-left">RE<span>/</span>MAX</div><div class="header-right"><b>Agente Vincenzo Fierro</b><div>Pubblicazioni gruppi Facebook</div></div></div><div class="header-bar"></div></div>
   <p class="dim" style="margin:0 0 12px">Ultimo aggiornamento: <b id="aggiornato">12 dicembre 2026, ore 21:00</b>. Calendario e report si aggiornano la sera dopo il report delle 21:00.</p>
-  <div class="note-green">Questa app serve per consultare e controllare calendario, report e contatori dalla Home. Le pubblicazioni restano gestite da Arthur: bozza e conferma in chat, poi carte di approvazione di sistema una per gruppo.</div>
+  <div class="note-green">Questa app serve per consultare e controllare calendario, report e contatori dalla Home. Le pubblicazioni restano gestite da Arthur: bozza e conferma in chat; prova via browser il 15 dicembre per un solo consenso giornaliero.</div>
 
   <section id="sec-calendario" class="section active">
     <h2>Calendario pubblicazioni</h2>
-    <p class="dim">Gruppi: lunedì, martedì, giovedì e sabato alle 12:00 (fine entro le 13:00), 19 gruppi per sessione, pause di 2 minuti tra i lotti. Napoli solo 1 volta al mese. Profilo personale: 1 post ogni 5 giorni alle 12:00. Tocca una pubblicazione per testo esatto, contenuto e gruppi.</p>
+    <p class="dim">Gruppi: da lunedì a sabato alle 12:00 (domenica pausa, 25 dicembre salta), 3 immobili in ciclo Corso Campano, Via Pigna, Via di Vittorio, 2 uscite a settimana per immobile, 19 gruppi per sessione, pause di 2 minuti tra i lotti. Napoli solo 1 volta al mese. Profilo personale: 1 post ogni 5 giorni alle 12:00, ciclo Corso Campano, Via Pigna, Via di Vittorio. Tocca una pubblicazione per testo esatto, contenuto e gruppi.</p>
     <div id="calendario"></div>
     <h2 style="margin-top:20px">Pubblicazioni già fatte</h2>
     <div id="passate"></div>
@@ -81,7 +81,7 @@ ul.gruppi{margin:8px 0;padding-left:18px;line-height:1.6}
 
   <section id="sec-gruppi" class="section">
     <h2>Gruppi (20)</h2>
-    <p class="dim">Sessione ordinaria: 19 gruppi. <b>Napoli affitto, vendo, compro case</b> ha regola “1 pubblicazione al mese”: 10 dicembre Via Pigna V1 (fatto), 5 gennaio Via di Vittorio V2, 1 febbraio Via Pigna V3, con ciclo versioni proprio.</p>
+    <p class="dim">Sessione ordinaria: 19 gruppi. <b>Napoli affitto, vendo, compro case</b> ha regola “1 pubblicazione al mese”: 10 dicembre Via Pigna V1 (fatto), 5 gennaio Via di Vittorio V2 video, 1 febbraio Corso Campano V3 foto, con ciclo versioni proprio.</p>
     <div id="gruppi"></div>
   </section>
 
@@ -111,13 +111,19 @@ const DATI_PUBBLICAZIONI = {
       V1:{titolo:"Ristrutturato, pronto",contenuto:"Foto (12 foto)",testo:"📣 SI PROPONE IN VENDITA 📣\n📍 GIUGLIANO, VIA PIGNA\nBilocale TOTALMENTE RISTRUTTURATO, pronto da abitare\n🏠 2 VANI+ACC, 60 mq interni + 6 mq esterni, esposizione libera e luminosa.\nBOX AUTO DA 25 MQ COMPRESO NEL PREZZO,\npossibilità acquisto secondo box.\n💶 €149.000\nPer info ed appuntamenti scrivi nei commenti oppure contattami in privato\nMUTUO: consulenza gratuita"},
       V2:{titolo:"Box e praticità",contenuto:"Video (reel)",testo:"📣 SI PROPONE IN VENDITA 📣\n📍 GIUGLIANO, VIA PIGNA\nBilocale ristrutturato con BOX AUTO DA 25 MQ COMPRESO NEL PREZZO\n🏠 2 VANI+ACC, 60 mq interni + 6 mq esterni, esposizione libera e luminosa.\nBOX AUTO DA 25 MQ COMPRESO NEL PREZZO,\npossibilità acquisto secondo box.\n💶 €149.000\nPer info ed appuntamenti scrivi nei commenti oppure contattami in privato\nMUTUO: consulenza gratuita"},
       V3:{titolo:"Luminoso e zona",contenuto:"Foto (12 foto)",testo:"📣 SI PROPONE IN VENDITA 📣\n📍 GIUGLIANO, VIA PIGNA\nBilocale luminoso con balcone, TOTALMENTE RISTRUTTURATO\n🏠 2 VANI+ACC, 60 mq interni + 6 mq esterni, esposizione libera e luminosa.\nBOX AUTO DA 25 MQ COMPRESO NEL PREZZO,\npossibilità acquisto secondo box.\n💶 €149.000\nPer info ed appuntamenti scrivi nei commenti oppure contattami in privato\nMUTUO: consulenza gratuita"},
-      V4:{titolo:"Video tour",contenuto:"Video (reel)",testo:"🎥 VIDEO TOUR\n📍 GIUGLIANO, VIA PIGNA\nBilocale ristrutturato in video, TOTALMENTE RISTRUTTURATO\n🏠 2 VANI+ACC, 60 mq interni + 6 mq esterni, esposizione libera e luminosa.\nBOX AUTO DA 25 MQ COMPRESO NEL PREZZO,\npossibilità acquisto secondo box.\n💶 €149.000\nPer info ed appuntamenti scrivi nei commenti oppure contattami in privato\nMUTUO: consulenza gratuita"}
+      V4:{titolo:"Video tour",contenuto:"Video (YouTube)",testo:"🎥 VIDEO TOUR\n📍 GIUGLIANO, VIA PIGNA\nBilocale ristrutturato in video, TOTALMENTE RISTRUTTURATO\n🏠 2 VANI+ACC, 60 mq interni + 6 mq esterni, esposizione libera e luminosa.\nBOX AUTO DA 25 MQ COMPRESO NEL PREZZO,\npossibilità acquisto secondo box.\n💶 €149.000\nPer info ed appuntamenti scrivi nei commenti oppure contattami in privato\nMUTUO: consulenza gratuita"}
     },
     "Via di Vittorio": {
       V1:{titolo:"Terrazzo",contenuto:"Foto (13 foto)",testo:"📣 SI PROPONE IN VENDITA 📣\n📍 GIUGLIANO, VIA G. di VITTORIO\nMansarda con AMPIO TERRAZZO A LIVELLO\n🏠 4 VANI+2 ACC (LOCATA), 85 mq interni e 80 mq esterni, esposizione libera e luminosa.\nCONTRATTO 4+4 IN CORSO,\nTRACCIABILITA' DI TUTTI I PIGIONI PAGATI.\n💶 €180.000\nPer info ed appuntamenti scrivi nei commenti oppure contattami in privato\nMUTUO: consulenza gratuita"},
       V2:{titolo:"Investimento, locata",contenuto:"Video (reel)",testo:"📣 SI PROPONE IN VENDITA 📣\n📍 GIUGLIANO, VIA G. di VITTORIO\nMansarda LOCATA, ideale come investimento\n🏠 4 VANI+2 ACC, 85 mq interni e 80 mq esterni, AMPIO TERRAZZO A LIVELLO.\nCONTRATTO 4+4 IN CORSO,\nTRACCIABILITA' DI TUTTI I PIGIONI PAGATI.\n💶 €180.000\nPer info ed appuntamenti scrivi nei commenti oppure contattami in privato\nMUTUO: consulenza gratuita"},
       V3:{titolo:"Mansarda abitativa",contenuto:"Foto (13 foto)",testo:"📣 SI PROPONE IN VENDITA 📣\n📍 GIUGLIANO, VIA G. di VITTORIO\nMANSARDA abitativa con travi a vista e camino\n🏠 4 VANI+2 ACC (LOCATA), 85 mq interni e 80 mq esterni, AMPIO TERRAZZO A LIVELLO.\nESPOSIZIONE LIBERA E LUMINOSA.\nCONTRATTO 4+4 IN CORSO.\n💶 €180.000\nPer info ed appuntamenti scrivi nei commenti oppure contattami in privato\nMUTUO: consulenza gratuita"},
-      V4:{titolo:"Video tour",contenuto:"Video (reel)",testo:"🎥 VIDEO TOUR\n📍 GIUGLIANO, VIA G. di VITTORIO\nMansarda in video, con AMPIO TERRAZZO A LIVELLO\n🏠 4 VANI+2 ACC (LOCATA), 85 mq interni e 80 mq esterni, esposizione libera e luminosa.\nCONTRATTO 4+4 IN CORSO,\nTRACCIABILITA' DI TUTTI I PIGIONI PAGATI.\n💶 €180.000\nPer info ed appuntamenti scrivi nei commenti oppure contattami in privato\nMUTUO: consulenza gratuita"}
+      V4:{titolo:"Video tour",contenuto:"Video (YouTube)",testo:"🎥 VIDEO TOUR\n📍 GIUGLIANO, VIA G. di VITTORIO\nMansarda in video, con AMPIO TERRAZZO A LIVELLO\n🏠 4 VANI+2 ACC (LOCATA), 85 mq interni e 80 mq esterni, esposizione libera e luminosa.\nCONTRATTO 4+4 IN CORSO,\nTRACCIABILITA' DI TUTTI I PIGIONI PAGATI.\n💶 €180.000\nPer info ed appuntamenti scrivi nei commenti oppure contattami in privato\nMUTUO: consulenza gratuita"}
+    }    ,
+    "Corso Campano": {
+      V1:{titolo:"Tre vetrine fronte strada",contenuto:"Foto (14 foto)",testo:"📣 SI PROPONE IN AFFITTO 📣\n📍 GIUGLIANO, CORSO CAMPANO\nLocale commerciale con TRE VETRINE FRONTE STRADA\n🏠 50 mq interni, divisi in 35 mq locale e 15 mq deposito interno, adiacenze Piazza dell'Annunziata.\nBUONE CONDIZIONI ESTERNE.\n💶 €650/mese\nPer info ed appuntamenti scrivi nei commenti oppure contattami in privato"},
+      V2:{titolo:"Locale in video",contenuto:"Video (YouTube)",testo:"📣 SI PROPONE IN AFFITTO 📣\n📍 GIUGLIANO, CORSO CAMPANO\nLocale commerciale in video, adiacenze Piazza dell'Annunziata\n🏠 50 mq interni, 35 mq locale e 15 mq deposito interno, TRE VETRINE FRONTE STRADA.\nBUONE CONDIZIONI ESTERNE.\n💶 €650/mese\nPer info ed appuntamenti scrivi nei commenti oppure contattami in privato"},
+      V3:{titolo:"Deposito interno",contenuto:"Foto (14 foto)",testo:"📣 SI PROPONE IN AFFITTO 📣\n📍 GIUGLIANO, CORSO CAMPANO\nLocale commerciale con DEPOSITO INTERNO\n🏠 50 mq interni, divisi in 35 mq locale e 15 mq deposito interno, tre vetrine fronte strada.\nADIACENZE PIAZZA DELL'ANNUNZIATA.\n💶 €650/mese\nPer info ed appuntamenti scrivi nei commenti oppure contattami in privato"},
+      V4:{titolo:"Video tour",contenuto:"Video (YouTube)",testo:"🎥 VIDEO TOUR\n📍 GIUGLIANO, CORSO CAMPANO\nLocale commerciale in video con TRE VETRINE FRONTE STRADA\n🏠 50 mq interni, 35 mq locale e 15 mq deposito interno, adiacenze Piazza dell'Annunziata.\nBUONE CONDIZIONI ESTERNE.\n💶 €650/mese\nPer info ed appuntamenti scrivi nei commenti oppure contattami in privato"}
     }
   },
   lotti: [
@@ -153,7 +159,7 @@ const DATI_PUBBLICAZIONI = {
     {data:"2026-12-13",etichetta:"domenica 13 dicembre 2026",tipo:"Profilo personale",immobile:"Via di Vittorio",versione:"V1",esito:"Pubblicato sul profilo personale (13 foto) alle 13:10, dopo rilancio scelto da Vincenzo. Al controllo del 14 dic: 0 reazioni, 0 commenti."},
     {data:"2026-12-14",etichetta:"lunedì 14 dicembre 2026",tipo:"Gruppi",immobile:"Via Pigna",versione:"V2",contenuto:"Foto (12 foto)",esito:"19 gruppi tutti pubblicati (Napoli escluso, mensile): 16 subito e 3 inizialmente in attesa admin poi approvati entro il controllo delle 21:00. 2 reazioni Like (Cerco, Vendo, Affitto immobili caserta e provincia; SEI DI MARCIANISE), 0 commenti."}
   ],
-  napoli: {"2027-01-05":"Via di Vittorio V2","2027-02-01":"Via Pigna V3"}
+  napoli: {"2027-01-05":"Via di Vittorio V2","2027-02-01":"Corso Campano V3"}
 };
 /* ============ fine blocco dati aggiornabile ============ */
 
@@ -164,29 +170,32 @@ const GIORNI=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì'
 function fmtData(d){return GIORNI[d.getDay()]+' '+d.getDate()+' '+MESI[d.getMonth()]+' '+d.getFullYear();}
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 
-/* Calendario generato dalle regole: gruppi lun/mar/gio/sab alternando
-   immobili (partenza Via Pigna 10 dic 2026), versioni V1-V4 in ciclo
-   per immobile; profilo ogni 5 giorni dal 13 dic 2026 (Via di Vittorio). */
+/* Calendario dal 15 dic 2026: gruppi lun-sab (domenica pausa, 25 dic salta), ciclo Corso Campano, Via Pigna, Via di Vittorio, versioni V1 foto V2 video V3 foto V4 video che avanzano a ogni uscita; profilo ogni 5 giorni dal 18 dic stesso ciclo. */
 function generaCalendario(){
-  const voci=[]; const conteggio={"Via Pigna":0,"Via di Vittorio":0};
-  let turno=0; const d=new Date(2026,11,10);
-  const fine=new Date(); fine.setDate(fine.getDate()+75);
+  const voci=[];
+  const ciclo=["Corso Campano","Via Pigna","Via di Vittorio"];
+  const offset={"Corso Campano":0,"Via Pigna":2,"Via di Vittorio":1};
+  const conteggio={"Corso Campano":0,"Via Pigna":0,"Via di Vittorio":0};
+  let turno=0; const d=new Date(2026,11,15);
+  const fine=new Date(); fine.setDate(fine.getDate()+90);
   while(d<=fine){
-    if([1,2,4,6].includes(d.getDay())){
-      const immobile = turno%2===0 ? "Via Pigna" : "Via di Vittorio";
+    if(d.getDay()!==0 && iso(d)!=="2026-12-25"){
+      const immobile=ciclo[turno%3];
+      const versione='V'+(((offset[immobile]+conteggio[immobile])%4)+1);
       conteggio[immobile]++;
-      const versione='V'+(((conteggio[immobile]-1)%4)+1);
       voci.push({data:new Date(d),tipo:'Gruppi',immobile,versione,napoli:D.napoli[iso(d)]||null});
       turno++;
     }
     d.setDate(d.getDate()+1);
   }
-  const cp={"Via Pigna":0,"Via di Vittorio":0}; let tp=0;
-  const p=new Date(2026,11,13);
+  const offsetP={"Corso Campano":0,"Via Pigna":0,"Via di Vittorio":1};
+  const cp={"Corso Campano":0,"Via Pigna":0,"Via di Vittorio":0}; let tp=0;
+  const p=new Date(2026,11,18);
   while(p<=fine){
-    const immobile = tp%2===0 ? "Via di Vittorio" : "Via Pigna";
+    const immobile=ciclo[tp%3];
+    const versione='V'+(((offsetP[immobile]+cp[immobile])%4)+1);
     cp[immobile]++;
-    voci.push({data:new Date(p),tipo:'Profilo personale',immobile,versione:'V'+(((cp[immobile]-1)%4)+1),napoli:null});
+    voci.push({data:new Date(p),tipo:'Profilo personale',immobile,versione,napoli:null});
     tp++; p.setDate(p.getDate()+5);
   }
   return voci.sort((a,b)=>a.data-b.data);
