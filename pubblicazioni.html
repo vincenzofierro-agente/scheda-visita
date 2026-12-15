@@ -231,7 +231,7 @@ const fatte=new Set(D.passate.map(p=>p.data+'|'+p.tipo+'|'+p.immobile+'|'+p.vers
 const adesso=adessoRoma();
 const prossime=generaCalendario().filter(v=>(iso(v.data)+'T12:00')>adesso && !fatte.has(iso(v.data)+'|'+v.tipo+'|'+v.immobile+'|'+v.versione));
 document.getElementById('aggiornato').textContent=D.aggiornato;
-if(D.daRispondere){document.getElementById('da-rispondere').innerHTML='<b>Da rispondere:</b> '+D.daRispondere;}
+(function(){var el=document.getElementById('da-rispondere');if(!D.daRispondere){el.style.display='none';return;}var key='postGruppiVerificato';var hash='';for(var i=0;i<D.daRispondere.length;i++){hash+=D.daRispondere.charCodeAt(i).toString(36);}try{if(localStorage.getItem(key)===hash){el.style.display='none';return;}}catch(e){}el.innerHTML='<b>Da rispondere:</b> '+D.daRispondere+'<div style="margin-top:10px"><button id="btn-verificato" style="background:#0054a6;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:15px;font-weight:700">Verificato</button></div>';document.getElementById('btn-verificato').onclick=function(){try{localStorage.setItem(key,hash);}catch(e){}el.style.display='none';};})();
 else{document.getElementById('da-rispondere').style.display='none';}
 document.getElementById('calendario').innerHTML = prossime.map((v,i)=>schedaCalendario(v,i===0)).join('');
 document.getElementById('passate').innerHTML = D.passate.slice().reverse().map(p=>{
