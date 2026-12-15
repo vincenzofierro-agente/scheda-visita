@@ -9,6 +9,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Post Gruppi">
 <meta name="theme-color" content="#0b2f57">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <link rel="apple-touch-icon" href="icona-pubblicazioni.png">
 <link rel="icon" href="icona-pubblicazioni.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,7 +76,7 @@ ul.gruppi{margin:8px 0;padding-left:18px;line-height:1.6}
   <section id="sec-contatori" class="section">
     <h2>Contatori</h2>
     <div class="counters" id="totali"></div>
-    <div class="alert" id="da-rispondere"><b>Da rispondere:</b> 1 commento nuovo sul post Via Pigna V1 del 10 dicembre nel gruppo Licola-Monteruscello-Quarto-Pozzuoli. Autore e testo non leggibili in automatico: <a href="https://facebook.com/groups/112424729430245/permalink/2041234029882629/" target="_blank" rel="noopener">apri il post</a> per leggerlo e rispondere.</div>
+    <div class="alert" id="da-rispondere"></div>
     <h2>Per singola pubblicazione</h2>
     <div id="perpub"></div>
   </section>
@@ -231,8 +233,7 @@ const fatte=new Set(D.passate.map(p=>p.data+'|'+p.tipo+'|'+p.immobile+'|'+p.vers
 const adesso=adessoRoma();
 const prossime=generaCalendario().filter(v=>(iso(v.data)+'T12:00')>adesso && !fatte.has(iso(v.data)+'|'+v.tipo+'|'+v.immobile+'|'+v.versione));
 document.getElementById('aggiornato').textContent=D.aggiornato;
-(function(){var el=document.getElementById('da-rispondere');if(!D.daRispondere){el.style.display='none';return;}var key='postGruppiVerificato';var hash='';for(var i=0;i<D.daRispondere.length;i++){hash+=D.daRispondere.charCodeAt(i).toString(36);}try{if(localStorage.getItem(key)===hash){el.style.display='none';return;}}catch(e){}el.innerHTML='<b>Da rispondere:</b> '+D.daRispondere+'<div style="margin-top:10px"><button id="btn-verificato" style="background:#0054a6;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:15px;font-weight:700">Verificato</button></div>';document.getElementById('btn-verificato').onclick=function(){try{localStorage.setItem(key,hash);}catch(e){}el.style.display='none';};})();
-else{document.getElementById('da-rispondere').style.display='none';}
+(function(){var el=document.getElementById('da-rispondere');if(!D.daRispondere){el.style.display='none';return;}var key='postGruppiVerificato';var h=5381;for(var i=0;i<D.daRispondere.length;i++){h=((h<<5)+h+D.daRispondere.charCodeAt(i))>>>0;}var hash=String(h);try{if(localStorage.getItem(key)===hash){el.style.display='none';return;}}catch(e){}el.innerHTML='<b>Da rispondere:</b> '+D.daRispondere+'<div style="margin-top:10px"><button id="btn-verificato" style="background:#0054a6;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:15px;font-weight:700">Verificato</button></div>';document.getElementById('btn-verificato').onclick=function(){try{localStorage.setItem(key,hash);}catch(e){}el.style.display='none';};})();
 document.getElementById('calendario').innerHTML = prossime.map((v,i)=>schedaCalendario(v,i===0)).join('');
 document.getElementById('passate').innerHTML = D.passate.slice().reverse().map(p=>{
   const t=D.testi[p.immobile][p.versione];
@@ -276,6 +277,29 @@ document.querySelectorAll('.tabbar button').forEach(b=>b.addEventListener('click
   document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id==='sec-'+b.dataset.sec));
   window.scrollTo(0,0);
 }));
+</script>
+<script>
+var APP_CODE='2026-12-15-verificato-autoupdate';
+(function(){
+  try{
+    fetch(location.pathname+'?controllo='+Date.now(),{cache:'no-store'})
+      .then(function(r){return r.ok?r.text():null;})
+      .then(function(t){
+        if(!t) return;
+        var mAgg=t.match(/aggiornato:\s*"([^"]+)"/);
+        var mCode=t.match(/APP_CODE='([^']+)'/);
+        var nuovoAgg=mAgg?mAgg[1]:null;
+        var nuovoCode=mCode?mCode[1]:null;
+        var aggAttuale=(typeof D!=='undefined'&&D.aggiornato)?D.aggiornato:null;
+        if((nuovoAgg&&aggAttuale&&nuovoAgg!==aggAttuale)||(nuovoCode&&nuovoCode!==APP_CODE)){
+          var chiave='postGruppiRicarica:'+(nuovoAgg||'')+'|'+(nuovoCode||'');
+          if(sessionStorage.getItem(chiave)) return;
+          sessionStorage.setItem(chiave,'1');
+          location.replace(location.pathname+'?v='+encodeURIComponent((nuovoAgg||'')+'-'+(nuovoCode||'')));
+        }
+      }).catch(function(){});
+  }catch(e){}
+})();
 </script>
 </body>
 </html>
