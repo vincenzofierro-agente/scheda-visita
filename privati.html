@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Privati</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Privati"><meta name="theme-color" content="#0b2f57"><link rel="apple-touch-icon" href="icona-privati.png"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&display=swap" rel="stylesheet"><style>
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Privati</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Privati"><meta name="theme-color" content="#0b2f57"><link rel="apple-touch-icon" href="icona-privati.png"><link rel="manifest" href="privati.webmanifest"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&display=swap" rel="stylesheet"><style>
 :root{--bg:#eef1f6;--surface:#fff;--text:#14202e;--dim:#5b6b7d;--border:#d7dee8;--blue:#0054A4;--red:#E11B22;--navy:#0b2f57;--green:#059669}
 @media(prefers-color-scheme:dark){:root{--bg:#0b1220;--surface:#16202f;--text:#eef3f9;--dim:#9fb0c3;--border:#2a3a4f;--blue:#3d8fd1}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Archivo,system-ui,sans-serif}.wrap{max-width:768px;margin:auto;padding:16px 16px 40px}
@@ -11,6 +11,7 @@
 </style></head><body><div class="wrap">
 <div class="header"><div class="header-row"><div class="hl">RE<span>/</span>MAX</div><div class="hr"><b>Agente Vincenzo Fierro</b><div>Annunci di privati</div></div></div><div class="bar"></div></div>
 <p class="dim">Contenitore annunci privati segnalati fino al 16 dicembre 2026. Segna Verificato, Contattato, Risposta ricevuta e Appuntamento fissato: restano salvati sul telefono.<br><b>Invio tramite Arthur:</b> dove l'annuncio è contattabile via Messenger/Marketplace o modulo del portale trovi il tasto «Leggi bozza e dai consenso». Leggi la bozza personalizzata e, se va bene, tocca «Consento l'invio»: il comando per Arthur viene copiato. <b>Questa pagina è statica e non può avvisare Arthur da sola: incolla il comando nella chat con Arthur e l'invio partirà da lì.</b></p>
+<div class="card" id="push-card"><h3>Notifiche push sull'icona</h3><p class="dim">Attiva le notifiche per ricevere avvisi su questa icona Home quando un privato risponde. Funziona solo aprendo l'app dall'icona sulla Home, iOS 16.4 o successivo.</p><button class="sendbtn" id="btn-push" style="background:#0054A4;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:800;font-size:15px">Attiva notifiche push</button> <span class="dim" id="push-status"></span><textarea id="push-code" readonly style="display:none;width:100%;height:110px;margin-top:10px"></textarea><p class="dim" id="push-help" style="display:none">Codice copiato: incollalo nella chat con Arthur per registrare le notifiche su questo telefono.</p></div>
 <div class="counters" id="counters"></div>
 <div class="controls"><input id="q" type="search" placeholder="Cerca immobile, zona, prezzo..."><div class="filters"><select id="fstato"><option value="">Tutti gli stati</option><option value="nessuno">Da verificare</option><option value="verificato">Verificato</option><option value="contattato">Contattato</option><option value="risposta">Risposta ricevuta</option><option value="appuntamento">Appuntamento fissato</option></select><select id="fzona"><option value="">Tutte le zone</option><option>Aversa</option><option>Fuorigrotta (Napoli)</option><option>Giugliano</option><option>Giugliano Oasi Sacro Cuore</option><option>Giugliano Varcaturo</option><option>Gricignano di Aversa</option><option>Melito/Giugliano Via Colonne</option><option>Orta di Atella</option><option>Pianura (Napoli)</option><option>Qualiano</option><option>Quarto</option><option>Quarto/Villaricca2</option><option>San Cipriano d&#x27;Aversa</option><option>Soccavo (Napoli)</option><option>Trentola-Ducenta</option><option>Villaricca</option></select></div></div>
 <div id="list"></div><p class="footer">Autore e produttore del progetto e del prompt: Vincenzo Fierro</p></div>
@@ -65,4 +66,23 @@ function daiConsenso(id){
 }
 function creaMessaggio(id){const a=ANNUNCI.find(x=>x.id===id);if(!a)return;const testo=testoMessaggio(a);const box=document.getElementById('msg-'+id);box.value=testo;box.style.display='block';copiaTesto(testo,box,()=>{document.getElementById('copied-'+id).textContent='✓ Messaggio copiato'})}
 ['q','fstato','fzona'].forEach(id=>document.getElementById(id).addEventListener('input',render));render();
-</script></body></html>
+</script><script>
+var VAPID_PUBLIC_KEY='BHpqGNkbPs3flob2BDwic-3uCAhJQKjcFFIcL3FdSIoWbyHLEMd7Z2rJz1t31xdruvCB8znb0c_qrHQTS1FblaI';
+function urlB64ToUint8Array(base64String){var padding='='.repeat((4-base64String.length%4)%4);var base64=(base64String+padding).replace(/-/g,'+').replace(/_/g,'/');var raw=atob(base64);var out=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out;}
+document.getElementById('btn-push').onclick=async function(){
+ var st=document.getElementById('push-status');
+ try{
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){st.textContent='Push non supportato qui: apri l\'app dall\'icona sulla Home (iOS 16.4+).';return;}
+  var reg=await navigator.serviceWorker.register('sw-privati.js');
+  var perm=await Notification.requestPermission();
+  if(perm!=='granted'){st.textContent='Permesso notifiche non concesso.';return;}
+  var sub=await reg.pushManager.getSubscription();
+  if(!sub){sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64ToUint8Array(VAPID_PUBLIC_KEY)});}
+  var code='Registra notifiche push PRIVATI:\n'+JSON.stringify(sub.toJSON());
+  var box=document.getElementById('push-code');box.value=code;box.style.display='block';
+  document.getElementById('push-help').style.display='block';
+  try{await navigator.clipboard.writeText(code);st.textContent='✓ Notifiche attive, codice copiato.';}catch(e){box.select();st.textContent='Notifiche attive: copia il codice qui sotto.';}
+ }catch(e){st.textContent='Errore attivazione: '+e.message;}
+};
+</script>
+</body></html>
