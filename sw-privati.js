@@ -8,7 +8,7 @@ self.addEventListener('push', function(event) {
     badge: 'icona-privati.png',
     data: {url: data.url || 'privati.html'}
   };
-  event.waitUntil(self.registration.showNotification(title, options));
+  event.waitUntil(Promise.all([self.registration.showNotification(title, options), (self.navigator&&self.navigator.setAppBadge)?self.navigator.setAppBadge(1).catch(function(){}):Promise.resolve()]));
 });
 self.addEventListener('notificationclick', function(event) {
   event.notification.close();
