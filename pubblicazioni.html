@@ -48,6 +48,11 @@ a.linkbtn{display:inline-block;background:var(--blue);color:#fff;text-decoration
 .section{display:none}.section.active{display:block}
 ul.gruppi{margin:8px 0;padding-left:18px;line-height:1.6}
 .footer{text-align:center;color:var(--dim);font-size:13px;margin-top:18px}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-family:inherit;font-weight:800;cursor:pointer;margin-top:10px}
+.btn.red{background:var(--red)}.btn.green{background:var(--green)}.btn:disabled{opacity:.55}
+select{font-family:inherit;font-size:15px;padding:9px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);margin-top:10px;width:100%}
+.archiviato{opacity:.82;border-style:dashed}
+textarea.comando{width:100%;min-height:110px;font-family:inherit;font-size:14px;line-height:1.45;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text)}
 @media(max-width:560px){.counters{grid-template-columns:repeat(3,1fr)}table{font-size:13px}th,td{padding:6px 4px}}
 </style>
 </head>
@@ -55,11 +60,11 @@ ul.gruppi{margin:8px 0;padding-left:18px;line-height:1.6}
 <div class="wrap">
   <div class="header"><div class="header-row"><div class="header-left">RE<span>/</span>MAX</div><div class="header-right"><b>Agente Vincenzo Fierro</b><div>Pubblicazioni gruppi Facebook</div></div></div><div class="header-bar"></div></div>
   <p class="dim" style="margin:0 0 12px">Ultimo aggiornamento: <b id="aggiornato">12 dicembre 2026, ore 21:00</b>. Calendario e report si aggiornano la sera dopo il report delle 21:00.</p>
-  <div class="note-green">Questa app serve per consultare e controllare calendario, report e contatori dalla Home. Le pubblicazioni restano gestite da Arthur: bozza e conferma in chat; prova via browser il 15 dicembre per un solo consenso giornaliero.</div>
+  <div class="note-green">Questa app serve per consultare e controllare calendario, report e contatori dalla Home e per archiviare un immobile venduto, affittato o sospeso. Le pubblicazioni restano gestite da Arthur: bozza e conferma in chat, via browser senza carte per gruppo. Dopo archiviazione o riattivazione copia il comando per Arthur e incollalo in chat, così aggiorna anche calendario e lavori programmati.</div>
 
   <section id="sec-calendario" class="section active">
     <h2>Calendario pubblicazioni</h2>
-    <p class="dim">Gruppi: da lunedì a sabato alle 12:00 (domenica pausa, 25 dicembre salta), 3 immobili in ciclo Corso Campano, Via di Vittorio, Via Pigna, 2 uscite a settimana per immobile, 19 gruppi per sessione, pause di 2 minuti tra i lotti. Napoli solo 1 volta al mese. Profilo personale: 1 post ogni 5 giorni alle 12:00, ciclo Corso Campano, Via di Vittorio, Via Pigna. Tocca una pubblicazione per testo esatto, contenuto e gruppi.</p>
+    <p class="dim" id="calendario-intro"></p>
     <div id="calendario"></div>
     <h2 style="margin-top:20px">Pubblicazioni già fatte</h2>
     <div id="passate"></div>
@@ -81,6 +86,19 @@ ul.gruppi{margin:8px 0;padding-left:18px;line-height:1.6}
     <div id="perpub"></div>
   </section>
 
+  <section id="sec-immobili" class="section">
+    <h2>Immobili in rotazione</h2>
+    <p class="dim">Archivia un immobile scegliendo la causale: <b>venduto</b>, <b>affittato</b> o <b>sospeso</b>. L'archiviazione vale <b>dal giorno seguente</b>: la pubblicazione di oggi resta invariata, da domani l'immobile esce da gruppi, profilo e Napoli mensile e la rotazione si riformula con gli immobili restanti, mantenendo ordine e versioni. Storico, report e contatori restano sempre visibili. Puoi riattivarlo in qualsiasi momento, anche in questo caso dal giorno seguente.</p>
+    <div id="immobili"></div>
+    <div class="card" id="comando-arthur" style="display:none">
+      <h3>Comando per Arthur</h3>
+      <p class="dim">La pagina statica non avvisa Arthur da sola: copia questo comando e incollalo in chat, così aggiorna calendario, bozze e lavori programmati.</p>
+      <textarea class="comando" id="comando-testo" readonly></textarea>
+      <button class="btn" id="btn-copia-comando" type="button">Copia comando per Arthur</button>
+      <span class="dim" id="copia-esito" style="margin-left:8px"></span>
+    </div>
+  </section>
+
   <section id="sec-gruppi" class="section">
     <h2>Gruppi (20)</h2>
     <p class="dim">Sessione ordinaria: 19 gruppi. <b>Napoli affitto, vendo, compro case</b> ha regola “1 pubblicazione al mese”: 10 dicembre Via Pigna V1 (fatto), 5 gennaio Via di Vittorio V2 video, 1 febbraio Corso Campano V3 foto, con ciclo versioni proprio.</p>
@@ -94,6 +112,7 @@ ul.gruppi{margin:8px 0;padding-left:18px;line-height:1.6}
   <button data-sec="calendario" class="active"><span class="ico">📅</span>Calendario</button>
   <button data-sec="report"><span class="ico">📊</span>Report</button>
   <button data-sec="contatori"><span class="ico">👍</span>Contatori</button>
+  <button data-sec="immobili"><span class="ico">🏠</span>Immobili</button>
   <button data-sec="gruppi"><span class="ico">👥</span>Gruppi</button>
 </nav>
 
@@ -175,33 +194,69 @@ const GIORNI=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì'
 function fmtData(d){return GIORNI[d.getDay()]+' '+d.getDate()+' '+MESI[d.getMonth()]+' '+d.getFullYear();}
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 
-/* Calendario dal 15 dic 2026: gruppi lun-sab (domenica pausa, 25 dic salta), ciclo Corso Campano, Via di Vittorio, Via Pigna, versioni V1 foto V2 video V3 foto V4 video che avanzano a ogni uscita; profilo ogni 5 giorni dal 18 dic stesso ciclo. */
+/* Calendario dal 15 dic 2026: gruppi lun-sab (domenica pausa, 25 dic salta), ciclo Corso Campano, Via di Vittorio, Via Pigna, versioni V1 foto V2 video V3 foto V4 video che avanzano a ogni uscita; profilo ogni 5 giorni dal 18 dic stesso ciclo.
+   Archiviazione immobili (18 dic 2026): eventi salvati sul telefono, efficaci dal giorno seguente; da quella data l'immobile esce da gruppi/profilo/Napoli e la rotazione si riformula con i restanti mantenendo ordine del ciclo e contatori versione. Storico invariato. */
+const CICLO_IMMOBILI=["Corso Campano","Via di Vittorio","Via Pigna"];
+const CHIAVE_ARCHIVIO='postGruppiImmobiliArchivio.v1';
+function leggiEventiArchivio(){
+  try{const v=JSON.parse(localStorage.getItem(CHIAVE_ARCHIVIO)||'{"eventi":[]}');return Array.isArray(v.eventi)?v.eventi:[];}catch(e){return [];}
+}
+function salvaEventiArchivio(eventi){
+  try{localStorage.setItem(CHIAVE_ARCHIVIO,JSON.stringify({eventi}));}catch(e){}
+}
+function statoImmobile(immobile,dataIso){
+  let stato={attivo:true,causale:null,data:null,efficaceDa:null};
+  leggiEventiArchivio().filter(e=>e.immobile===immobile&&e.efficaceDa<=dataIso)
+    .sort((a,b)=>a.efficaceDa<b.efficaceDa?-1:a.efficaceDa>b.efficaceDa?1:0)
+    .forEach(e=>{stato=e.azione==='archivia'?{attivo:false,causale:e.causale,data:e.data,efficaceDa:e.efficaceDa}:{attivo:true,causale:null,data:e.data,efficaceDa:e.efficaceDa};});
+  return stato;
+}
+function prossimoAttivo(dataIso,indicePartenza){
+  for(let k=0;k<CICLO_IMMOBILI.length;k++){
+    const idx=(indicePartenza+k)%CICLO_IMMOBILI.length;
+    if(statoImmobile(CICLO_IMMOBILI[idx],dataIso).attivo) return idx;
+  }
+  return -1;
+}
+function napoliPerData(dataIso){
+  const grezzo=D.napoli[dataIso]; if(!grezzo) return null;
+  const m=grezzo.match(/^(.*) (V[1-4])$/); if(!m) return grezzo;
+  if(statoImmobile(m[1],dataIso).attivo) return grezzo;
+  const idx=prossimoAttivo(dataIso,CICLO_IMMOBILI.indexOf(m[1])+1);
+  return idx<0?null:CICLO_IMMOBILI[idx]+' '+m[2];
+}
 function generaCalendario(){
   const voci=[];
-  const ciclo=["Corso Campano","Via di Vittorio","Via Pigna"];
   const offset={"Corso Campano":0,"Via Pigna":2,"Via di Vittorio":1};
   const conteggio={"Corso Campano":0,"Via Pigna":0,"Via di Vittorio":0};
-  let turno=0; const d=new Date(2026,11,15);
+  let prossimo=0; const d=new Date(2026,11,15);
   const fine=new Date(); fine.setDate(fine.getDate()+90);
   while(d<=fine){
     if(d.getDay()!==0 && iso(d)!=="2026-12-25"){
-      const immobile=ciclo[turno%3];
-      const versione='V'+(((offset[immobile]+conteggio[immobile])%4)+1);
-      conteggio[immobile]++;
-      voci.push({data:new Date(d),tipo:'Gruppi',immobile,versione,napoli:D.napoli[iso(d)]||null});
-      turno++;
+      const idx=prossimoAttivo(iso(d),prossimo);
+      if(idx>=0){
+        const immobile=CICLO_IMMOBILI[idx];
+        const versione='V'+(((offset[immobile]+conteggio[immobile])%4)+1);
+        conteggio[immobile]++;
+        voci.push({data:new Date(d),tipo:'Gruppi',immobile,versione,napoli:napoliPerData(iso(d))});
+        prossimo=idx+1;
+      }
     }
     d.setDate(d.getDate()+1);
   }
   const offsetP={"Corso Campano":0,"Via Pigna":0,"Via di Vittorio":1};
-  const cp={"Corso Campano":0,"Via Pigna":0,"Via di Vittorio":0}; let tp=0;
+  const cp={"Corso Campano":0,"Via Pigna":0,"Via di Vittorio":0}; let prossimoP=0;
   const p=new Date(2026,11,18);
   while(p<=fine){
-    const immobile=ciclo[tp%3];
-    const versione='V'+(((offsetP[immobile]+cp[immobile])%4)+1);
-    cp[immobile]++;
-    voci.push({data:new Date(p),tipo:'Profilo personale',immobile,versione,napoli:null});
-    tp++; p.setDate(p.getDate()+5);
+    const idx=prossimoAttivo(iso(p),prossimoP);
+    if(idx>=0){
+      const immobile=CICLO_IMMOBILI[idx];
+      const versione='V'+(((offsetP[immobile]+cp[immobile])%4)+1);
+      cp[immobile]++;
+      voci.push({data:new Date(p),tipo:'Profilo personale',immobile,versione,napoli:null});
+      prossimoP=idx+1;
+    }
+    p.setDate(p.getDate()+5);
   }
   return voci.sort((a,b)=>a.data-b.data);
 }
@@ -231,12 +286,86 @@ function adessoRoma(){
   const v={}; parti.forEach(x=>{v[x.type]=x.value;});
   return v.year+'-'+v.month+'-'+v.day+'T'+v.hour+':'+v.minute;
 }
-const fatte=new Set(D.passate.map(p=>p.data+'|'+p.tipo+'|'+p.immobile+'|'+p.versione));
-const adesso=adessoRoma();
-const prossime=generaCalendario().filter(v=>(iso(v.data)+'T12:00')>adesso && !fatte.has(iso(v.data)+'|'+v.tipo+'|'+v.immobile+'|'+v.versione));
 document.getElementById('aggiornato').textContent=D.aggiornato;
+function oggiRomaIso(){return adessoRoma().slice(0,10);}
+function domaniIso(daIso){const d=new Date(daIso+'T12:00:00');d.setDate(d.getDate()+1);return iso(d);}
+function fmtIso(dataIso){return fmtData(new Date(dataIso+'T12:00:00'));}
+function renderCalendario(){
+  const fatte=new Set(D.passate.map(p=>p.data+'|'+p.tipo+'|'+p.immobile+'|'+p.versione));
+  const adesso=adessoRoma();
+  const prossime=generaCalendario().filter(v=>(iso(v.data)+'T12:00')>adesso && !fatte.has(iso(v.data)+'|'+v.tipo+'|'+v.immobile+'|'+v.versione));
+  const oggi=oggiRomaIso(), domani=domaniIso(oggi);
+  const attiviOggi=CICLO_IMMOBILI.filter(i=>statoImmobile(i,oggi).attivo);
+  const attiviDomani=CICLO_IMMOBILI.filter(i=>statoImmobile(i,domani).attivo);
+  let intro='Gruppi: da lunedì a sabato alle 12:00 (domenica pausa, 25 dicembre salta), 19 gruppi per sessione. Napoli solo 1 volta al mese. Profilo personale: 1 post ogni 5 giorni alle 12:00. ';
+  intro+=attiviOggi.length?('Immobili in rotazione oggi: '+attiviOggi.join(', ')+'. '):'Nessun immobile in rotazione oggi. ';
+  if(attiviDomani.join('|')!==attiviOggi.join('|')) intro+='Da domani ('+fmtIso(domani)+') rotazione riformulata con: '+(attiviDomani.length?attiviDomani.join(', '):'nessun immobile')+'. ';
+  intro+='Tocca una pubblicazione per testo esatto, contenuto e gruppi.';
+  document.getElementById('calendario-intro').textContent=intro;
+  document.getElementById('calendario').innerHTML=prossime.length?prossime.map((v,i)=>schedaCalendario(v,i===0)).join(''):'<div class="card">Nessuna pubblicazione in programma: tutti gli immobili sono archiviati. Riattivane uno dalla sezione Immobili.</div>';
+}
+function comandoPerEvento(e){
+  if(e.azione==='archivia') return 'Arthur, ho archiviato in app POST GRUPPI l\'immobile '+e.immobile+' con causale '+e.causale+' il '+fmtIso(e.data)+': toglilo dalla rotazione a partire dal '+fmtIso(e.efficaceDa)+' (gruppi, profilo e Napoli mensile), riformula la rotazione con gli immobili restanti mantenendo ordine e versioni, mantieni storico report e contatori, e aggiorna calendario e lavori programmati.';
+  return 'Arthur, ho riattivato in app POST GRUPPI l\'immobile '+e.immobile+' il '+fmtIso(e.data)+': rimettilo in rotazione a partire dal '+fmtIso(e.efficaceDa)+' (gruppi, profilo e Napoli mensile), riformula la rotazione con gli immobili attivi mantenendo ordine e versioni, mantieni storico report e contatori, e aggiorna calendario e lavori programmati.';
+}
+function mostraComando(e){
+  const box=document.getElementById('comando-arthur');
+  document.getElementById('comando-testo').value=comandoPerEvento(e);
+  document.getElementById('copia-esito').textContent='';
+  box.style.display='block';
+}
+function renderImmobili(){
+  const oggi=oggiRomaIso(), domani=domaniIso(oggi);
+  document.getElementById('immobili').innerHTML=CICLO_IMMOBILI.map(immobile=>{
+    const stato=statoImmobile(immobile,oggi);
+    const statoDomani=statoImmobile(immobile,domani);
+    const fatte=D.passate.filter(p=>p.immobile===immobile).length;
+    let badge, dettaglio, azione='';
+    if(stato.attivo && statoDomani.attivo){
+      badge='<span class="pill green">In rotazione</span>';
+      dettaglio='Attivo in gruppi, profilo e Napoli mensile.';
+      azione='<label class="dim" for="causale-'+esc(immobile)+'">Causale archiviazione</label><select id="causale-'+esc(immobile)+'"><option value="venduto">Venduto</option><option value="affittato">Affittato</option><option value="sospeso">Sospeso</option></select><button class="btn red" type="button" data-archivia="'+esc(immobile)+'">Archivia dal giorno seguente</button>';
+    }else if(stato.attivo && !statoDomani.attivo){
+      badge='<span class="pill amber">Archiviazione da domani</span>';
+      dettaglio='Causale: <b>'+esc(statoDomani.causale)+'</b>. Resta in rotazione oggi, esce dal '+esc(fmtIso(statoDomani.efficaceDa))+'.';
+      azione='<button class="btn green" type="button" data-riattiva="'+esc(immobile)+'">Annulla archiviazione / riattiva</button>';
+    }else if(!stato.attivo && statoDomani.attivo){
+      badge='<span class="pill amber">Riattivazione da domani</span>';
+      dettaglio='Archiviato ('+esc(stato.causale)+') fino a oggi, rientra in rotazione dal '+esc(fmtIso(statoDomani.efficaceDa))+'.';
+      azione='<label class="dim" for="causale-'+esc(immobile)+'">Causale archiviazione</label><select id="causale-'+esc(immobile)+'"><option value="venduto">Venduto</option><option value="affittato">Affittato</option><option value="sospeso">Sospeso</option></select><button class="btn red" type="button" data-archivia="'+esc(immobile)+'">Archivia dal giorno seguente</button>';
+    }else{
+      badge='<span class="pill red">Archiviato · '+esc(stato.causale)+'</span>';
+      dettaglio='Fuori rotazione dal '+esc(fmtIso(stato.efficaceDa))+'. Storico report e contatori mantenuti.';
+      azione='<button class="btn green" type="button" data-riattiva="'+esc(immobile)+'">Riattiva dal giorno seguente</button>';
+    }
+    return '<div class="card'+(stato.attivo?'':' archiviato')+'"><div class="row"><h3>'+esc(immobile)+'</h3>'+badge+'</div><p class="dim" style="margin:6px 0 0">'+dettaglio+'</p><p class="dim small" style="margin:6px 0 0">Pubblicazioni già fatte nello storico: '+fatte+'</p>'+azione+'</div>';
+  }).join('');
+  document.querySelectorAll('[data-archivia]').forEach(b=>b.addEventListener('click',()=>{
+    const immobile=b.dataset.archivia;
+    const causale=document.getElementById('causale-'+immobile).value;
+    if(!confirm('Archiviare '+immobile+' con causale '+causale+'?\n\nResta in rotazione oggi, esce dal giorno seguente e la rotazione si riformula con gli immobili restanti. Storico mantenuto.')) return;
+    const e={immobile,azione:'archivia',causale,data:oggiRomaIso(),efficaceDa:domaniIso(oggiRomaIso())};
+    const eventi=leggiEventiArchivio(); eventi.push(e); salvaEventiArchivio(eventi);
+    renderImmobili(); renderCalendario(); mostraComando(e);
+  }));
+  document.querySelectorAll('[data-riattiva]').forEach(b=>b.addEventListener('click',()=>{
+    const immobile=b.dataset.riattiva;
+    if(!confirm('Riattivare '+immobile+'?\n\nRientra in rotazione dal giorno seguente e la rotazione si riformula con gli immobili attivi.')) return;
+    const e={immobile,azione:'riattiva',causale:null,data:oggiRomaIso(),efficaceDa:domaniIso(oggiRomaIso())};
+    const eventi=leggiEventiArchivio(); eventi.push(e); salvaEventiArchivio(eventi);
+    renderImmobili(); renderCalendario(); mostraComando(e);
+  }));
+  const eventi=leggiEventiArchivio();
+  if(eventi.length) mostraComando(eventi[eventi.length-1]);
+}
+document.getElementById('btn-copia-comando').addEventListener('click',async()=>{
+  const testo=document.getElementById('comando-testo').value;
+  try{await navigator.clipboard.writeText(testo);document.getElementById('copia-esito').textContent='✓ Comando copiato, incollalo in chat.';}
+  catch(e){const t=document.getElementById('comando-testo');t.focus();t.select();document.getElementById('copia-esito').textContent='Seleziona e copia il testo qui sopra.';}
+});
+renderCalendario();
+renderImmobili();
 (function(){var el=document.getElementById('da-rispondere');if(!D.daRispondere){el.style.display='none';return;}var key='postGruppiVerificato';var h=5381;for(var i=0;i<D.daRispondere.length;i++){h=((h<<5)+h+D.daRispondere.charCodeAt(i))>>>0;}var hash=String(h);try{if(localStorage.getItem(key)===hash){el.style.display='none';return;}}catch(e){}el.innerHTML='<b>Da rispondere:</b> '+D.daRispondere+'<div style="margin-top:10px"><button id="btn-verificato" style="background:#0054a6;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:15px;font-weight:700">Verificato</button></div>';document.getElementById('btn-verificato').onclick=function(){try{localStorage.setItem(key,hash);}catch(e){}el.style.display='none';};})();
-document.getElementById('calendario').innerHTML = prossime.map((v,i)=>schedaCalendario(v,i===0)).join('');
 document.getElementById('passate').innerHTML = D.passate.slice().reverse().map(p=>{
   const t=D.testi[p.immobile][p.versione];
   return '<details class="card"><summary><div class="row"><div><h3>'+esc(p.etichetta)+'</h3><div>'+esc(p.immobile)+' · '+p.versione+' — '+esc(t.titolo)+'</div><div class="dim">'+esc(p.contenuto||t.contenuto)+'</div></div><span class="pill green">Fatta</span></div></summary><div class="detail-body"><p>'+esc(p.esito)+'</p><h3>Testo '+p.versione+'</h3><pre class="testo">'+esc(t.testo)+'</pre></div></details>';
@@ -281,7 +410,7 @@ document.querySelectorAll('.tabbar button').forEach(b=>b.addEventListener('click
 }));
 </script>
 <script>
-var APP_CODE='2026-12-15-verificato-autoupdate';
+var APP_CODE='2026-12-18-archivio-immobili';
 (function(){
   try{
     fetch(location.pathname+'?controllo='+Date.now(),{cache:'no-store'})
