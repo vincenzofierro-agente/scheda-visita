@@ -66,7 +66,7 @@ textarea.comando{width:100%;min-height:110px;font-family:inherit;font-size:14px;
       <p style="margin:0 0 10px">Questa app serve per consultare e controllare calendario, report e contatori dalla Home e per archiviare un immobile venduto, affittato o sospeso. Le pubblicazioni restano gestite da Arthur: bozza e conferma in chat, via browser senza carte per gruppo. Dopo archiviazione o riattivazione copia il comando per Arthur e incollalo in chat, così aggiorna anche calendario e lavori programmati.</p>
       <ul class="gruppi" style="margin:0">
         <li><b>Calendario</b>: prossime pubblicazioni e quelle già fatte; tocca una pubblicazione per testo esatto, contenuto e gruppi.</li>
-        <li><b>Report</b>: report serali delle 21:00 e post sulla pagina personale.</li>
+        <li><b>Report</b>: report serali delle 21:00 e storico post sulla pagina personale (profilo gestito da Vincenzo in autonomia dal 23 dicembre 2026).</li>
         <li><b>Contatori</b>: totali e dettaglio per singola pubblicazione, con eventuali commenti da verificare.</li>
         <li><b>Immobili</b>: archivia o riattiva un immobile scegliendo la causale; vale dal giorno seguente, poi copia il comando e incollalo in chat.</li>
         <li><b>Gruppi</b>: elenco dei gruppi della rotazione, con la regola mensile per Napoli.</li>
@@ -100,7 +100,7 @@ textarea.comando{width:100%;min-height:110px;font-family:inherit;font-size:14px;
 
   <section id="sec-immobili" class="section">
     <h2>Immobili in rotazione</h2>
-    <p class="dim">Archivia un immobile scegliendo la causale: <b>venduto</b>, <b>affittato</b> o <b>sospeso</b>. L'archiviazione vale <b>dal giorno seguente</b>: la pubblicazione di oggi resta invariata, da domani l'immobile esce da gruppi, profilo e Napoli mensile e la rotazione si riformula con gli immobili restanti, mantenendo ordine e versioni. Storico, report e contatori restano sempre visibili. Puoi riattivarlo in qualsiasi momento, anche in questo caso dal giorno seguente.</p>
+    <p class="dim">Archivia un immobile scegliendo la causale: <b>venduto</b>, <b>affittato</b> o <b>sospeso</b>. L'archiviazione vale <b>dal giorno seguente</b>: la pubblicazione di oggi resta invariata, da domani l'immobile esce da gruppi e Napoli mensile e la rotazione si riformula con gli immobili restanti, mantenendo ordine e versioni. Storico, report e contatori restano sempre visibili. Puoi riattivarlo in qualsiasi momento, anche in questo caso dal giorno seguente.</p>
     <div id="immobili"></div>
     <div class="card" id="comando-arthur" style="display:none">
       <h3>Comando per Arthur</h3>
@@ -113,7 +113,7 @@ textarea.comando{width:100%;min-height:110px;font-family:inherit;font-size:14px;
 
   <section id="sec-gruppi" class="section">
     <h2>Gruppi (20)</h2>
-    <p class="dim">Sessione ordinaria: 19 gruppi. <b>Napoli affitto, vendo, compro case</b> ha regola “1 pubblicazione al mese”: 10 dicembre Via Pigna V1 (fatto), 5 gennaio Via di Vittorio V2 video, 1 febbraio Via Pigna V2 video, con ciclo versioni proprio. Corso Campano è archiviato sospeso dal 19 dicembre 2026 e resta fuori anche da Napoli mensile.</p>
+    <p class="dim">Sessione ordinaria: 19 gruppi. <b>Napoli affitto, vendo, compro case</b> ha regola “1 pubblicazione al mese”: 10 dicembre Via Pigna V1 (fatto), 5 gennaio Via di Vittorio V2 video solo Napoli (extra fuori schema), 1 febbraio Via Pigna V2 video in aggiunta alla sessione del lunedi, con ciclo versioni proprio. Corso Campano è archiviato sospeso dal 19 dicembre 2026 e resta fuori anche da Napoli mensile.</p>
     <div id="gruppi"></div>
   </section>
 
@@ -246,51 +246,47 @@ function napoliPerData(dataIso){
   return idx<0?null:CICLO_IMMOBILI[idx]+' '+m[2];
 }
 function generaCalendario(){
+  /* Schema deciso da Vincenzo il 23 dic 2026: fino al 26 dic vecchio calendario
+     (24 Vittorio V1, 25 salta, 26 Pigna V2); dal 28 dic lunedi Vittorio,
+     mercoledi Pigna, venerdi Valutazione. Profilo in autonomia a Vincenzo:
+     nessuna futura uscita profilo. Napoli mensile extra (5 gen solo Napoli,
+     1 feb in aggiunta). Valutazione in attesa materiali/testi approvati. */
   const voci=[];
-  const offset={"Corso Campano":0,"Via Pigna":2,"Via di Vittorio":1};
-  const conteggio={"Corso Campano":0,"Via Pigna":0,"Via di Vittorio":0};
-  let prossimo=0; const d=new Date(2026,11,15);
   const fine=new Date(); fine.setDate(fine.getDate()+90);
-  while(d<=fine){
-    if(d.getDay()!==0 && iso(d)!=="2026-12-25"){
-      const idx=prossimoAttivo(iso(d),prossimo);
-      if(idx>=0){
-        const immobile=CICLO_IMMOBILI[idx];
-        const versione='V'+(((offset[immobile]+conteggio[immobile])%4)+1);
-        conteggio[immobile]++;
-        voci.push({data:new Date(d),tipo:'Gruppi',immobile,versione,napoli:napoliPerData(iso(d))});
-        prossimo=idx+1;
-      }
+  const aggiungi=(dataIso,immobile,versione,extra)=>{
+    const d=new Date(dataIso+'T12:00:00'); if(d>fine) return;
+    if(immobile!=='Valutazione' && !statoImmobile(immobile,dataIso).attivo) return;
+    voci.push(Object.assign({data:d,tipo:'Gruppi',immobile,versione,napoli:napoliPerData(dataIso)},extra||{}));
+  };
+  aggiungi('2026-12-24','Via di Vittorio','V1');
+  aggiungi('2026-12-26','Via Pigna','V2');
+  const cicli={'Via di Vittorio':{giorno:1,partenza:'2026-12-28',offset:1},
+               'Via Pigna':{giorno:3,partenza:'2026-12-30',offset:2},
+               'Valutazione':{giorno:5,partenza:'2027-01-01',offset:0,modulo:2}};
+  Object.keys(cicli).forEach(nome=>{
+    const c=cicli[nome]; const d=new Date(c.partenza+'T12:00:00'); let n=0;
+    while(d<=fine){
+      const versione='V'+(((c.offset+n)%(c.modulo||4))+1);
+      aggiungi(iso(d),nome,versione,nome==='Valutazione'?{inAttesaMateriali:true}:null);
+      n++; d.setDate(d.getDate()+7);
     }
-    d.setDate(d.getDate()+1);
-  }
-  const offsetP={"Corso Campano":0,"Via Pigna":0,"Via di Vittorio":1};
-  const cp={"Corso Campano":0,"Via Pigna":0,"Via di Vittorio":0}; let prossimoP=0;
-  const p=new Date(2026,11,18);
-  while(p<=fine){
-    const idx=prossimoAttivo(iso(p),prossimoP);
-    if(idx>=0){
-      const immobile=CICLO_IMMOBILI[idx];
-      const versione='V'+(((offsetP[immobile]+cp[immobile])%4)+1);
-      cp[immobile]++;
-      voci.push({data:new Date(p),tipo:'Profilo personale',immobile,versione,napoli:null});
-      prossimoP=idx+1;
-    }
-    p.setDate(p.getDate()+5);
-  }
+  });
+  /* Napoli 5 gen 2027: uscita extra solo gruppo Napoli */
+  aggiungi('2027-01-05','Via di Vittorio','V2',{soloNapoli:true});
   return voci.sort((a,b)=>a.data-b.data);
 }
 function gruppiSessione(v){
   const lista=[];
   D.lotti.forEach(l=>l.gruppi.forEach(g=>{
     const isNapoli=g[0].startsWith('Napoli affitto');
+    if(v.soloNapoli && !isNapoli) return;
     if(isNapoli && !v.napoli) return;
     lista.push({lotto:l.nome,nome:g[0],link:g[2],napoli:isNapoli});
   }));
   return lista;
 }
 function schedaCalendario(v, prossima){
-  const t=D.testi[v.immobile][v.versione];
+  const t=(D.testi[v.immobile]&&D.testi[v.immobile][v.versione])||{titolo:'Servizio Valutazione — in attesa materiali',contenuto:v.versione==='V1'?'Carosello foto':'Video sequenza automatica',testo:'In attesa di foto/video e testi approvati da Vincenzo: finche mancano, il venerdi non si pubblica nulla.'};
   const gruppi = v.tipo==='Gruppi' ? gruppiSessione(v) : [];
   const gruppiHtml = v.tipo==='Gruppi'
     ? '<h3>Gruppi di questa sessione ('+gruppi.length+')</h3><ul class="gruppi">'+gruppi.map(g=>'<li>'+esc(g.nome.replace(' — SOLO 1 volta al mese',''))+(g.napoli?' <span class="pill amber">Napoli mensile: '+esc(v.napoli)+'</span>':'')+' <span class="dim small">('+esc(g.lotto)+')</span><a class="linkbtn" target="_blank" rel="noopener" href="'+g.link+'">link</a></li>').join('')+'</ul><p class="dim">Pubblicazione in 5 lotti con pause di 2 minuti tra un lotto e l\'altro, fine entro le 13:00. Carte di approvazione di sistema: una per gruppo.</p>'
@@ -317,7 +313,7 @@ function renderCalendario(){
   const oggi=oggiRomaIso(), domani=domaniIso(oggi);
   const attiviOggi=CICLO_IMMOBILI.filter(i=>statoImmobile(i,oggi).attivo);
   const attiviDomani=CICLO_IMMOBILI.filter(i=>statoImmobile(i,domani).attivo);
-  let intro='Gruppi: da lunedì a sabato alle 12:00 (domenica pausa, 25 dicembre salta), 19 gruppi per sessione. Napoli solo 1 volta al mese. Profilo personale: 1 post ogni 5 giorni alle 12:00. ';
+  let intro='Gruppi alle 12:00, 19 gruppi per sessione: fino al 26 dicembre vecchio calendario (24 Vittorio V1, 25 salta, 26 Pigna V2); dal 28 dicembre lunedi Via di Vittorio, mercoledi Via Pigna, venerdi Valutazione (in attesa materiali e testi approvati). Napoli solo 1 volta al mese, extra. Profilo personale gestito da Vincenzo in autonomia. ';
   intro+=attiviOggi.length?('Immobili in rotazione oggi: '+attiviOggi.join(', ')+'. '):'Nessun immobile in rotazione oggi. ';
   if(attiviDomani.join('|')!==attiviOggi.join('|')) intro+='Da domani ('+fmtIso(domani)+') rotazione riformulata con: '+(attiviDomani.length?attiviDomani.join(', '):'nessun immobile')+'. ';
   intro+='Tocca una pubblicazione per testo esatto, contenuto e gruppi.';
@@ -325,8 +321,8 @@ function renderCalendario(){
   document.getElementById('calendario').innerHTML=prossime.length?prossime.map((v,i)=>schedaCalendario(v,i===0)).join(''):'<div class="card">Nessuna pubblicazione in programma: tutti gli immobili sono archiviati. Riattivane uno dalla sezione Immobili.</div>';
 }
 function comandoPerEvento(e){
-  if(e.azione==='archivia') return 'Arthur, ho archiviato in app POST GRUPPI l\'immobile '+e.immobile+' con causale '+e.causale+' il '+fmtIso(e.data)+': toglilo dalla rotazione a partire dal '+fmtIso(e.efficaceDa)+' (gruppi, profilo e Napoli mensile), riformula la rotazione con gli immobili restanti mantenendo ordine e versioni, mantieni storico report e contatori, e aggiorna calendario e lavori programmati.';
-  return 'Arthur, ho riattivato in app POST GRUPPI l\'immobile '+e.immobile+' il '+fmtIso(e.data)+': rimettilo in rotazione a partire dal '+fmtIso(e.efficaceDa)+' (gruppi, profilo e Napoli mensile), riformula la rotazione con gli immobili attivi mantenendo ordine e versioni, mantieni storico report e contatori, e aggiorna calendario e lavori programmati.';
+  if(e.azione==='archivia') return 'Arthur, ho archiviato in app POST GRUPPI l\'immobile '+e.immobile+' con causale '+e.causale+' il '+fmtIso(e.data)+': toglilo dalla rotazione a partire dal '+fmtIso(e.efficaceDa)+' (gruppi e Napoli mensile), riformula la rotazione con gli immobili restanti mantenendo ordine e versioni, mantieni storico report e contatori, e aggiorna calendario e lavori programmati.';
+  return 'Arthur, ho riattivato in app POST GRUPPI l\'immobile '+e.immobile+' il '+fmtIso(e.data)+': rimettilo in rotazione a partire dal '+fmtIso(e.efficaceDa)+' (gruppi e Napoli mensile), riformula la rotazione con gli immobili attivi mantenendo ordine e versioni, mantieni storico report e contatori, e aggiorna calendario e lavori programmati.';
 }
 function mostraComando(e){
   const box=document.getElementById('comando-arthur');
@@ -343,7 +339,7 @@ function renderImmobili(){
     let badge, dettaglio, azione='';
     if(stato.attivo && statoDomani.attivo){
       badge='<span class="pill green">In rotazione</span>';
-      dettaglio='Attivo in gruppi, profilo e Napoli mensile.';
+      dettaglio='Attivo in gruppi e Napoli mensile.';
       azione='<label class="dim" for="causale-'+esc(immobile)+'">Causale archiviazione</label><select id="causale-'+esc(immobile)+'"><option value="venduto">Venduto</option><option value="affittato">Affittato</option><option value="sospeso">Sospeso</option></select><button class="btn red" type="button" data-archivia="'+esc(immobile)+'">Archivia dal giorno seguente</button>';
     }else if(stato.attivo && !statoDomani.attivo){
       badge='<span class="pill amber">Archiviazione da domani</span>';
