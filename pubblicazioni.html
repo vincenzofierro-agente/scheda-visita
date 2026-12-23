@@ -211,8 +211,7 @@ const GIORNI=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì'
 function fmtData(d){return GIORNI[d.getDay()]+' '+d.getDate()+' '+MESI[d.getMonth()]+' '+d.getFullYear();}
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 
-/* Calendario dal 15 dic 2026: gruppi lun-sab (domenica pausa, 25 dic salta), ciclo Corso Campano, Via di Vittorio, Via Pigna, versioni V1 foto V2 video V3 foto V4 video che avanzano a ogni uscita; profilo ogni 5 giorni dal 18 dic stesso ciclo.
-   Archiviazione immobili (18 dic 2026): eventi salvati sul telefono, efficaci dal giorno seguente; da quella data l'immobile esce da gruppi/profilo/Napoli e la rotazione si riformula con i restanti mantenendo ordine del ciclo e contatori versione. Storico invariato. */
+/* Calendario: fino al 26 dic 2026 vecchio schema; dal 28 dic lun Vittorio, mer Pigna, ven Valutazione (in attesa materiali/testi). Profilo in autonomia a Vincenzo dal 23 dic 2026, nessuna futura uscita profilo. */
 const CICLO_IMMOBILI=["Corso Campano","Via di Vittorio","Via Pigna"];
 const CHIAVE_ARCHIVIO='postGruppiImmobiliArchivio.v1';
 function leggiEventiArchivio(){
