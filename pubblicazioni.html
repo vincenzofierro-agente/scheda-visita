@@ -69,6 +69,7 @@ textarea.comando{width:100%;min-height:110px;font-family:inherit;font-size:14px;
         <li><b>Report</b>: report serali delle 21:00 e storico post sulla pagina personale (profilo gestito da Vincenzo in autonomia dal 23 dicembre 2026).</li>
         <li><b>Contatori</b>: totali e dettaglio per singola pubblicazione, con eventuali commenti da verificare.</li>
         <li><b>Immobili</b>: archivia o riattiva un immobile scegliendo la causale; vale dal giorno seguente, poi copia il comando e incollalo in chat.</li>
+        <li><b>Servizi</b>: post servizio in rotazione oltre agli immobili (Valutazione V1 carosello / V2 video), con testi approvati e contatori uscite.</li>
         <li><b>Gruppi</b>: elenco dei gruppi della rotazione, con la regola mensile per Napoli.</li>
       </ul>
     </div>
@@ -111,6 +112,12 @@ textarea.comando{width:100%;min-height:110px;font-family:inherit;font-size:14px;
     </div>
   </section>
 
+  <section id="sec-servizi" class="section">
+    <h2>Servizi in rotazione</h2>
+    <p class="dim">Post servizio oltre agli immobili, stessa rotazione nei gruppi: <b>ogni venerdì alle 12:00</b>, alternando le due versioni. Prima uscita <b>giovedì 24 dicembre 2026</b> con la V1 carosello, poi <b>venerdì 1 gennaio 2027</b> V2 video. Materiali e testi approvati il 23 dicembre 2026.</p>
+    <div id="servizi"></div>
+  </section>
+
   <section id="sec-gruppi" class="section">
     <h2>Gruppi (20)</h2>
     <p class="dim">Sessione ordinaria: 19 gruppi. <b>Napoli affitto, vendo, compro case</b> ha regola “1 pubblicazione al mese”: 10 dicembre Via Pigna V1 (fatto), 5 gennaio Via di Vittorio V2 video solo Napoli (extra fuori schema), 1 febbraio Via Pigna V2 video in aggiunta alla sessione del lunedi, con ciclo versioni proprio. Corso Campano è archiviato sospeso dal 19 dicembre 2026 e resta fuori anche da Napoli mensile.</p>
@@ -125,6 +132,7 @@ textarea.comando{width:100%;min-height:110px;font-family:inherit;font-size:14px;
   <button data-sec="report"><span class="ico">📊</span>Report</button>
   <button data-sec="contatori"><span class="ico">👍</span>Contatori</button>
   <button data-sec="immobili"><span class="ico">🏠</span>Immobili</button>
+  <button data-sec="servizi"><span class="ico">⭐</span>Servizi</button>
   <button data-sec="gruppi"><span class="ico">👥</span>Gruppi</button>
 </nav>
 
@@ -210,6 +218,8 @@ const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','ag
 const GIORNI=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
 function fmtData(d){return GIORNI[d.getDay()]+' '+d.getDate()+' '+MESI[d.getMonth()]+' '+d.getFullYear();}
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+const TESTI_VALUTAZIONE={V1:{titolo:'Servizio Valutazione — carosello',contenuto:'Carosello foto (7 immagini)',testo:"Quanto vale davvero la tua casa? 🏡\n\nUna buona vendita parte da una valutazione fatta bene. Negli annunci trovi i prezzi richiesti, ma richiesta e prezzo finale possono essere diversi.\n\nStessi metri quadrati possono avere valori diversi. Contano piano e ascensore, luce ed esposizione, stato e finiture, spazi esterni e confronto con il mercato.\n\n👉 Scorri le immagini: ti spiego come affronto una valutazione e perché il prezzo di partenza merita attenzione.\n\nVuoi conoscere il valore della tua casa? Valutazione commerciale e prima consulenza gratuite e senza impegno.\n\n📩 Scrivimi VALORE in privato con il comune dell’immobile.\n\nVincenzo Fierro · Agente immobiliare RE/MAX Advisor\n\n#QuantoValeCasa #ValutazioneImmobiliare #VendereCasa #Napoli #Caserta"},V2:{titolo:'Servizio Valutazione — video',contenuto:'Video con musica e testo parlato (108,6 secondi)',testo:"Il prezzo che leggi negli annunci è davvero il valore della tua casa? 🏡\n\nStessi metri quadrati possono avere valori diversi. Contano posizione, condizioni, luce, spazi esterni e confronto con il mercato.\n\n🎥 Guarda fino alla fine: ti spiego come affronto una valutazione e perché il prezzo di partenza merita attenzione.\n\nVuoi approfondire il valore della tua casa? Valutazione commerciale e prima consulenza gratuite e senza impegno.\n\n📩 Scrivimi VALORE in privato con il comune dell’immobile.\n\nVincenzo Fierro · Agente immobiliare RE/MAX Advisor\n\n#QuantoValeCasa #ValutazioneImmobiliare #VendereCasa #Napoli #Caserta"}};
+function testoElemento(immobile,versione){return (D.testi[immobile]&&D.testi[immobile][versione])||(immobile==='Valutazione'?TESTI_VALUTAZIONE[versione]:{titolo:'',contenuto:'',testo:''});}
 
 /* Calendario: 24 dic 2026 prima uscita Valutazione V1 al posto di Vittorio V1 (slitta al 28 dic); 26 dic Pigna V2; dal 28 dic lun Vittorio, mer Pigna, ven Valutazione, materiali e testi approvati. Profilo in autonomia a Vincenzo dal 23 dic 2026. */
 const CICLO_IMMOBILI=["Corso Campano","Via di Vittorio","Via Pigna"];
@@ -286,7 +296,7 @@ function gruppiSessione(v){
   return lista;
 }
 function schedaCalendario(v, prossima){
-  const t=(D.testi[v.immobile]&&D.testi[v.immobile][v.versione])||{titolo:'Servizio Valutazione — materiali e testi approvati',contenuto:v.versione==='V1'?'Carosello foto (7 immagini)':'Video con musica e testo parlato',testo:v.versione==='V1'?"Quanto vale davvero la tua casa? 🏡\n\nUna buona vendita parte da una valutazione fatta bene. Negli annunci trovi i prezzi richiesti, ma richiesta e prezzo finale possono essere diversi.\n\nStessi metri quadrati possono avere valori diversi. Contano piano e ascensore, luce ed esposizione, stato e finiture, spazi esterni e confronto con il mercato.\n\n👉 Scorri le immagini: ti spiego come affronto una valutazione e perché il prezzo di partenza merita attenzione.\n\nVuoi conoscere il valore della tua casa? Valutazione commerciale e prima consulenza gratuite e senza impegno.\n\n📩 Scrivimi VALORE in privato con il comune dell’immobile.\n\nVincenzo Fierro · Agente immobiliare RE/MAX Advisor\n\n#QuantoValeCasa #ValutazioneImmobiliare #VendereCasa #Napoli #Caserta":"Il prezzo che leggi negli annunci è davvero il valore della tua casa? 🏡\n\nStessi metri quadrati possono avere valori diversi. Contano posizione, condizioni, luce, spazi esterni e confronto con il mercato.\n\n🎥 Guarda fino alla fine: ti spiego come affronto una valutazione e perché il prezzo di partenza merita attenzione.\n\nVuoi approfondire il valore della tua casa? Valutazione commerciale e prima consulenza gratuite e senza impegno.\n\n📩 Scrivimi VALORE in privato con il comune dell’immobile.\n\nVincenzo Fierro · Agente immobiliare RE/MAX Advisor\n\n#QuantoValeCasa #ValutazioneImmobiliare #VendereCasa #Napoli #Caserta"};
+  const t=testoElemento(v.immobile,v.versione);
   const gruppi = v.tipo==='Gruppi' ? gruppiSessione(v) : [];
   const gruppiHtml = v.tipo==='Gruppi'
     ? '<h3>Gruppi di questa sessione ('+gruppi.length+')</h3><ul class="gruppi">'+gruppi.map(g=>'<li>'+esc(g.nome.replace(' — SOLO 1 volta al mese',''))+(g.napoli?' <span class="pill amber">Napoli mensile: '+esc(v.napoli)+'</span>':'')+' <span class="dim small">('+esc(g.lotto)+')</span><a class="linkbtn" target="_blank" rel="noopener" href="'+g.link+'">link</a></li>').join('')+'</ul><p class="dim">Pubblicazione in 5 lotti con pause di 2 minuti tra un lotto e l\'altro, fine entro le 13:00. Carte di approvazione di sistema: una per gruppo.</p>'
@@ -383,7 +393,7 @@ renderCalendario();
 renderImmobili();
 (function(){var el=document.getElementById('da-rispondere');if(!D.daRispondere){el.style.display='none';return;}var key='postGruppiVerificato';var h=5381;for(var i=0;i<D.daRispondere.length;i++){h=((h<<5)+h+D.daRispondere.charCodeAt(i))>>>0;}var hash=String(h);try{if(localStorage.getItem(key)===hash){el.style.display='none';return;}}catch(e){}el.innerHTML='<b>Da rispondere:</b> '+D.daRispondere+'<div style="margin-top:10px"><button id="btn-verificato" style="background:#0054a6;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:15px;font-weight:700">Verificato</button></div>';document.getElementById('btn-verificato').onclick=function(){try{localStorage.setItem(key,hash);}catch(e){}el.style.display='none';};})();
 document.getElementById('passate').innerHTML = D.passate.slice().reverse().map(p=>{
-  const t=D.testi[p.immobile][p.versione];
+  const t=testoElemento(p.immobile,p.versione);
   return '<details class="card"><summary><div class="row"><div><h3>'+esc(p.etichetta)+'</h3><div>'+esc(p.immobile)+' · '+p.versione+' — '+esc(t.titolo)+'</div><div class="dim">'+esc(p.contenuto||t.contenuto)+'</div></div><span class="pill green">Fatta</span></div></summary><div class="detail-body"><p>'+esc(p.esito)+'</p><h3>Testo '+p.versione+'</h3><pre class="testo">'+esc(t.testo)+'</pre></div></details>';
 }).join('');
 
@@ -418,6 +428,24 @@ document.getElementById('gruppi').innerHTML = D.lotti.map(l=>
   + l.gruppi.map(g=>'<li>'+esc(g[0])+' <span class="dim small">('+esc(g[1])+' membri)</span><a class="linkbtn" target="_blank" rel="noopener" href="'+g[2]+'">link</a></li>').join('')
   + '</ul></div>').join('');
 
+/* Servizi */
+(function(){
+  const fatte=D.passate.filter(p=>p.immobile==='Valutazione');
+  const nV1=fatte.filter(p=>p.versione==='V1').length;
+  const nV2=fatte.filter(p=>p.versione==='V2').length;
+  const scheda=(versione,extra)=>{const t=TESTI_VALUTAZIONE[versione];
+    return '<div class="card"><div class="row"><div><h3>Valutazione '+versione+'</h3><div>'+esc(t.contenuto)+'</div><div class="dim">'+extra+'</div></div><span class="pill green">Pronto</span></div>'
+    +'<details style="margin-top:10px"><summary><b>Testo approvato '+versione+'</b> <span class="dim">Apri ▾</span></summary><pre class="testo">'+esc(t.testo)+'</pre></details></div>';};
+  document.getElementById('servizi').innerHTML=
+    '<div class="counters" style="grid-template-columns:repeat(3,1fr)">'
+    +'<div class="counter"><b>'+fatte.length+'</b><span>Uscite servizio</span></div>'
+    +'<div class="counter"><b>'+nV1+'</b><span>Uscite V1 carosello</span></div>'
+    +'<div class="counter"><b>'+nV2+'</b><span>Uscite V2 video</span></div></div>'
+    +'<p class="dim">Contatori aggiornati dal report serale delle 21:00 dopo ogni uscita.</p>'
+    +scheda('V1','7 foto in ordine 01–07 · prima uscita gio 24 dicembre 2026 · poi venerdì alternati (8 gennaio, 22 gennaio…)')
+    +scheda('V2','Video 108,6 secondi con musica e testo parlato · prima uscita ven 1 gennaio 2027 · poi venerdì alternati (15 gennaio, 29 gennaio…)');
+})();
+
 /* Navigazione */
 document.querySelectorAll('.tabbar button').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.tabbar button').forEach(x=>x.classList.toggle('active',x===b));
@@ -426,7 +454,7 @@ document.querySelectorAll('.tabbar button').forEach(b=>b.addEventListener('click
 }));
 </script>
 <script>
-var APP_CODE='2026-12-18-archivio-immobili';
+var APP_CODE='2026-12-23-sezione-servizi';
 (function(){
   try{
     fetch(location.pathname+'?controllo='+Date.now(),{cache:'no-store'})
