@@ -79,7 +79,10 @@ function testoMessaggio(a,versione){
  if(versione==='noagenzie'){
   return saluto+' \nHo letto che preferisce non essere contattato per la '+(affitto?'locazione':'vendita')+' da agenzie e rispetto la sua scelta.\n\nLe contatto solo perché, non tutti sanno che il sistema Remax è totalmente differente rispetto alle agenzie immobiliari canoniche.\nCon la possibilità di poter seguire la gestione del suo immobile, quest\'ultimo potrebbe essere proposto anche ai clienti referenziati di centinaia di agenti Remax presenti sul territorio: una platea molto più ampia, senza rinunciare però ad avere a che fare con un unico referente.\n\n'+presentazione+' \n\n'+sopralluogo+chiusura;
  }
- return saluto+'\nLe contatto perché lavoro nella zona e seguo diversi clienti interessati '+(affitto?'a prendere in affitto':'ad acquistare')+'.\n\n'+concetto+'\n\n'+presentazione+'\n\n'+sopralluogo+chiusura;
+ const oggi=new Date();const auguri=oggi<=new Date(2027,0,6,23,59,59)?', innanzitutto auguri di buone feste':(oggi<=new Date(2027,0,12,23,59,59)?', innanzitutto buone feste fatte':'');
+ const saluto1=nome?'Salve '+nome+auguri+'.':'Salve'+auguri+'.';
+ const concetto1='Non tutti sanno che il sistema Remax è totalmente differente rispetto alle agenzie immobiliari canoniche.\nCon la possibilità di poter seguire personalmente la gestione del suo immobile, quest\'ultimo potrebbe essere proposto anche ai clienti referenziati di centinaia di agenti Remax presenti sul territorio: una platea molto più ampia, senza rinunciare però ad avere a che fare con un unico referente.';
+ return saluto1+'\nLe contatto riguardo l’annuncio della casa in '+indirizzo(a)+' perché lavoro spesso in zona e seguo diversi clienti interessati '+(affitto?'a prendere in affitto':'ad acquistare')+'.\n\n'+concetto1+'\n\nMi chiamo Vincenzo Fierro, un agente immobiliare autonomo con alle spalle il marchio Remax.\n\n'+sopralluogo+chiusura;
 }
 function copiaTesto(testo,box,done){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(testo).then(done).catch(()=>{if(box){box.select();document.execCommand('copy')}done()})}else if(box){box.select();document.execCommand('copy');done()}}
 function mostraBozza(id){
