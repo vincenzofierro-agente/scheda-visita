@@ -121,7 +121,7 @@ textarea.comando{width:100%;min-height:110px;font-family:inherit;font-size:14px;
 
   <section id="sec-gruppi" class="section">
     <h2>Gruppi (20)</h2>
-    <p class="dim">Sessione ordinaria: 19 gruppi. <b>Napoli affitto, vendo, compro case</b> ha regola “1 pubblicazione al mese”: 10 dicembre Via Pigna V1 (fatto), 5 gennaio Via di Vittorio V2 video solo Napoli (extra fuori schema), 1 febbraio Via Pigna V2 video in aggiunta alla sessione del lunedi, con ciclo versioni proprio. Corso Campano è archiviato sospeso dal 19 dicembre 2026 e resta fuori anche da Napoli mensile.</p>
+    <p class="dim">Sessione ordinaria: 34 gruppi dal 4 gennaio 2027 (19 fino al 1 gennaio 2027; 15 gruppi aggiunti su decisione di Vincenzo del 1 gennaio 2027). <b>Napoli affitto, vendo, compro case</b> ha regola “1 pubblicazione al mese”: 10 dicembre Via Pigna V1 (fatto), 5 gennaio Via di Vittorio V2 video solo Napoli (extra fuori schema), 1 febbraio Via Pigna V2 video in aggiunta alla sessione del lunedi, con ciclo versioni proprio. Corso Campano è archiviato sospeso dal 19 dicembre 2026 e resta fuori anche da Napoli mensile.</p>
     <div id="gruppi"></div>
   </section>
 
@@ -176,31 +176,47 @@ const DATI_PUBBLICAZIONI = {
     }
   },
   lotti: [
-    {nome:"Lotto A — Giugliano",gruppi:[
+    {nome:"Lotto A — Giugliano/Licola",gruppi:[
       ["SEI DI GIUGLIANO IN CAMPANIA (ANNUNCI E PUBBLICITÀ)","11.000","https://facebook.com/groups/2780882065363710/"],
       ["Mercatino Di Giugliano","33.000","https://facebook.com/groups/424389254619903/"],
       ["Mercatino giugliano qualiano melito","17.000","https://facebook.com/groups/245106079215687/"],
-      ["Cerco/affitto/vendo case. Licola, monteruscello, quarto, Pozzuoli E Dintorni","9.000","https://facebook.com/groups/112424729430245/"]]},
-    {nome:"Lotto B — Napoli/Aversa",gruppi:[
+      ["Cerco/affitto/vendo case. Licola, monteruscello, quarto, Pozzuoli E Dintorni","9.000","https://facebook.com/groups/112424729430245/"],
+      ["Licola Varcaturo lago Patria Giugliano in campania","28.000","https://facebook.com/groups/438549247219577/"],
+      ["Mercatino Di Giugliano (secondo gruppo omonimo)","16.000","https://facebook.com/groups/196314750997994/"],
+      ["MERCATINO DELL'USATO Qualiano - villaricca - giugliano","3.000","https://facebook.com/groups/348306168905590/"]]},
+    {nome:"Lotto B — Aversa (+ Napoli mensile)",gruppi:[
       ["Aversa e dintorni Vendo o Compro Casa","4.000","https://facebook.com/groups/130601740311015/"],
       ["SEI DI AVERSA (ANNUNCI E PUBBLICITÀ)","16.000","https://facebook.com/groups/2261690750793486/"],
       ["ANNUNCI & PUBBLICITÀ ad AVERSA / Succivo/Lusciano/Orta di Atella/Teverola","24.000","https://facebook.com/groups/154266248560562/"],
+      ["Il Mercatino Di Aversa","42.000","https://facebook.com/groups/888527801223805/"],
+      ["Mercatino Sant’arpino/Aversa e dintorni","12.000","https://facebook.com/groups/858005191860891/"],
       ["Napoli affitto, vendo, compro case — SOLO 1 volta al mese","55.000","https://facebook.com/groups/1299278650173877/"]]},
     {nome:"Lotto C — Caserta/Campania",gruppi:[
       ["Cerco, Vendo, Affitto immobili caserta e provincia","14.000","https://facebook.com/groups/1218260858198290/"],
       ["Annunci Caserta e provincia","30.000","https://facebook.com/groups/278702505587684/"],
       ["Bacheca annunci Caserta - Napoli","2.000","https://facebook.com/groups/253841094801023/"],
-      ["Compro e vendo casa in Campania","4.000","https://facebook.com/groups/1458194358230711/"]]},
-    {nome:"Lotto D — Sant'Antimo/Trentola/Arzano/Aversa",gruppi:[
+      ["Compro e vendo casa in Campania","4.000","https://facebook.com/groups/1458194358230711/"],
+      ["CASERTA - AFFITTO E VENDITA","11.000","https://facebook.com/groups/280573603425359/"],
+      ["Mercatino Provincia Di Caserta “vendi cio’ che vuoi”","32.000","https://facebook.com/groups/603991052966727/"],
+      ["MERCATINO CASERTA E PROVINCIA","5.000","https://facebook.com/groups/656604831163004/"]]},
+    {nome:"Lotto D — Sant'Antimo/Trentola/Arzano/Villaricca/Mugnano",gruppi:[
       ["SEI DI SANT'ANTIMO (ANNUNCI E PUBBLICITÀ)","17.000","https://facebook.com/groups/660118291476697/"],
       ["SEI DI TRENTOLA DUCENTA (ANNUNCI E PUBBLICITÀ)","6.000","https://facebook.com/groups/210484770539453/"],
       ["SEI DI ARZANO (ANNUNCI E PUBBLICITÀ)","3.000","https://facebook.com/groups/248315876644867/"],
-      ["Aversa Annunci Gratuiti compra e vendi","2.000","https://facebook.com/groups/392185468515795/"]]},
+      ["Aversa Annunci Gratuiti compra e vendi","2.000","https://facebook.com/groups/392185468515795/"],
+      ["SEI DI VILLARICCA (ANNUNCI E PUBBLICITÀ)","3.000","https://facebook.com/groups/335809364341165/"],
+      ["SEI DI MUGNANO DI NAPOLI (ANNUNCI E PUBBLICITÀ)","2.000","https://facebook.com/groups/266037777870570/"]]},
     {nome:"Lotto E — Marcianise/Aversa",gruppi:[
       ["SEI DI MARCIANISE (ANNUNCI E PUBBLICITÀ)","5.000","https://facebook.com/groups/600161077238631/"],
       ["Marcianise Annunci Online","9.000","https://facebook.com/groups/733946826712474/"],
       ["MARCIANISE MERCATO E ANNUNCI","14.000","https://facebook.com/groups/1508887132656449/"],
-      ["Annunci ad Aversa","~1.000","https://facebook.com/groups/1815893945776646/"]]}
+      ["Annunci ad Aversa","~1.000","https://facebook.com/groups/1815893945776646/"],
+      ["MERCATINO DI MARCIANISE","14.000","https://facebook.com/groups/739790062830163/"],
+      ["mercatino Marcianise","17.000","https://facebook.com/groups/1705456269763922/"]]},
+    {nome:"Lotto F — Nazionali casa",gruppi:[
+      ["PRIVATO vende casa NO-AGENZIE","373.000","https://facebook.com/groups/154699001940873/"],
+      ["Vendo casa","152.000","https://facebook.com/groups/172518996700852/"],
+      ["VENDO CASA DA PRIVATO","141.000","https://facebook.com/groups/52332963889/"]]}
   ],
   passate: [
     {data:"2026-12-10",etichetta:"giovedì 10 dicembre 2026",tipo:"Gruppi",immobile:"Via Pigna",versione:"V1",esito:"20 gruppi (con Napoli): 19 pubblicati, 1 in attesa admin (Aversa e dintorni). 1 Like SEI DI SANT'ANTIMO, 1 commento Licola da verificare, contatto privato WhatsApp + appuntamento da Compro e vendo casa in Campania."},
@@ -314,7 +330,7 @@ function schedaCalendario(v, prossima){
   const t=testoElemento(v.immobile,v.versione);
   const gruppi = v.tipo==='Gruppi' ? gruppiSessione(v) : [];
   const gruppiHtml = v.tipo==='Gruppi'
-    ? '<h3>Gruppi di questa sessione ('+gruppi.length+')</h3><ul class="gruppi">'+gruppi.map(g=>'<li>'+esc(g.nome.replace(' — SOLO 1 volta al mese',''))+(g.napoli?' <span class="pill amber">Napoli mensile: '+esc(v.napoli)+'</span>':'')+' <span class="dim small">('+esc(g.lotto)+')</span><a class="linkbtn" target="_blank" rel="noopener" href="'+g.link+'">link</a></li>').join('')+'</ul><p class="dim">Pubblicazione in 5 lotti con pause di 2 minuti tra un lotto e l\'altro, fine entro le 13:00. Carte di approvazione di sistema: una per gruppo.</p>'
+    ? '<h3>Gruppi di questa sessione ('+gruppi.length+')</h3><ul class="gruppi">'+gruppi.map(g=>'<li>'+esc(g.nome.replace(' — SOLO 1 volta al mese',''))+(g.napoli?' <span class="pill amber">Napoli mensile: '+esc(v.napoli)+'</span>':'')+' <span class="dim small">('+esc(g.lotto)+')</span><a class="linkbtn" target="_blank" rel="noopener" href="'+g.link+'">link</a></li>').join('')+'</ul><p class="dim">Pubblicazione in 6 lotti (A-F) con pause di 2 minuti tra un lotto e l\'altro, durata stimata 35-55 minuti. Carte di approvazione di sistema: una per gruppo (34 dal 4 gennaio 2027).</p>'
     : '<p class="dim">Post sul profilo personale di Vincenzo, una sola pubblicazione.</p>';
   return '<details class="card'+(prossima?' next':'')+'"'+(prossima?' open':'')+'><summary><div class="row"><div><h3>'+esc(fmtData(v.data))+' · ore 12:00</h3><div>'+esc(v.immobile)+' · '+v.versione+' — '+esc(t.titolo)+'</div><div class="dim">'+esc(t.contenuto)+(v.tipo==='Gruppi'?' · '+gruppi.length+' gruppi':'')+'</div></div><span class="pill '+(v.tipo==='Gruppi'?'blue':'navy')+'">'+esc(v.tipo)+'</span></div>'+(prossima?'<div style="margin-top:8px"><span class="pill red">Prossima pubblicazione</span></div>':'')+'</summary>'
     +'<div class="detail-body"><h3 style="margin-top:12px">Testo esatto '+v.versione+'</h3><pre class="testo">'+esc(t.testo)+'</pre>'+gruppiHtml+'</div></details>';
@@ -338,7 +354,7 @@ function renderCalendario(){
   const oggi=oggiRomaIso(), domani=domaniIso(oggi);
   const attiviOggi=CICLO_IMMOBILI.filter(i=>statoImmobile(i,oggi).attivo);
   const attiviDomani=CICLO_IMMOBILI.filter(i=>statoImmobile(i,domani).attivo);
-  let intro='Gruppi alle 12:00, 19 gruppi per sessione: 24 dicembre prima uscita Valutazione V1 carosello, 25 si salta, 26 dicembre Via Pigna V2; dal 28 dicembre lunedi Via di Vittorio, mercoledi Via Pigna, venerdi Valutazione. Napoli solo 1 volta al mese, extra. Profilo personale gestito da Vincenzo in autonomia. ';
+  let intro='Gruppi alle 12:00, 34 gruppi per sessione dal 4 gennaio 2027 (19 fino al 1 gennaio 2027): dal 28 dicembre lunedi Via di Vittorio, mercoledi Via Pigna, venerdi Valutazione. Napoli solo 1 volta al mese, extra. Profilo personale gestito da Vincenzo in autonomia. ';
   intro+=attiviOggi.length?('Immobili in rotazione oggi: '+attiviOggi.join(', ')+'. '):'Nessun immobile in rotazione oggi. ';
   if(attiviDomani.join('|')!==attiviOggi.join('|')) intro+='Da domani ('+fmtIso(domani)+') rotazione riformulata con: '+(attiviDomani.length?attiviDomani.join(', '):'nessun immobile')+'. ';
   intro+='Tocca una pubblicazione per testo esatto, contenuto e gruppi.';
